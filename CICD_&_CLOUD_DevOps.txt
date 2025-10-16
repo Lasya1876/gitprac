@@ -1,0 +1,1096 @@
+                                                                CI/CD & Cloud DevOps
+                                                ------------------------------------------------------------
+
+Module 1: GIT
+Module 2: Jenkins
+Module 3: Docker
+Module 4: Kubernetes
+---
+
+Cloud DevOps:
+---
+ - DevOps is the set of tools/practices that aims to bridge the gap between Development & Operations team
+         (dev)   (ops)
+        Build + Deploy
+
+ - The goal of devops is develop applications/software
+     1. Faster
+     2. Reliable
+     3. Collaboration (Interaction b/w teams)
+
+ - Key principles of DevOps
+     1. Automation
+     2. CICD
+     3. Collaboration
+ 
+ NOTE: Cloud DevOps
+        - DevOps in cloud environment is known as Cloud DevOps (AWS, AZURE, GCP, etc)
+
+CI/CD:
+---
+ - It is a modern DevOps practice used in software development now-a-days in order to automate and streamline the process of integrating the  code changes and deliver them to users
+ 
+ CI:
+  - In this category, Developers continuously push the code to the shared repository
+ CD:
+  - There are two interpretations for CD
+     1. Cloud Delivery
+          Code changes are automatically prepared for release/ delivery
+     2. Cloud Deployment
+          Code changes will be automatically deployed
+
+
+                                                      MODULE - 1
+                                                   ----------------
+                                                          GIT
+                                                        -------
+List of Topics:
+---
+ - Introduction to VCS (Version Control System) & GIT
+ - GIT installation (Local)
+ - GITHUB Account Creation
+ - GIT configuration with GITHUB
+ - Getting started with GIT / GIT Basics
+ - Working with Branches
+ - Remote repositories
+ - Collaboration workflow
+ - GIT tools
+
+ - To check if installed
+     git --version command in command prompt
+
+ GITHUB Configuration with GITHUB
+ ----------------------------------
+  CMD:
+  ----
+  To configure:
+  -------------
+   git config --global user.name "saisanjanagmail.com"
+   git config --global user.password "sanjana@89989"
+
+  To list:
+  ---------
+   git config --list
+ 
+  To deconfigure:
+  ----------------
+   git config --global --unset user.name
+   git config --global --unset user.password
+
+
+
+Introduction to VCS (Version Control System) & GIT
+---
+- VCS stands for version control system
+- It records changes made to file (especially code changes) over the time so that
+  1. Revisit earlier versions/files
+  2. Track who can made what changes
+  3. Collaboration with others
+
+  Ex: It runs like a "time machine"
+ 
+     project_v1, proj2, project_3, etc
+
+- Types of VCS
+ 
+  - There are 3 types of VCS
+     1. Local VCS
+     2. Centralized VCS
+     3. Distributed VCS
+ 
+  1. Local VCS	:
+      - Working on GIT without remotely
+ 
+  2. Centralized VCS:
+      - Working on server (code resides on server)
+ 
+  3. Distributed VCS:
+      - Working on GIT remotely
+
+GIT
+---
+ - GIT is a distributed VCS used primarily for tracking any changes made in the source code for developing the software
+ - It allows multiple developers to act on the project simultaneously without overwriting each others changes
+
+GIT Basics / Getting started with GIT
+---
+ 1. Create Repository
+  -------------------
+   STEP 1:
+   - Create a remote repository (GITHUB)
+   - Create a local repository (client system)
+     - Create file in local repository
+        1. manual file creation (html file)
+        2. file creation using command prompt
+            CMD: echo "hello GIT" >> abc.txt
+
+   NOTE: Files -> Untracked files
+
+   STEP 2:
+   - Initialize all my files to GIT(to make untracked files to be tracked)
+      CMD: git init
+
+     NOTE: To check the status of files (untracked/tracked)
+        CMD: git status
+              -> untracked
+
+  2. Staging Area (Temporary space)
+    --------------
+     - Temporary space to hold all the changes before commit
+        CMD: git add abc.txt (single file)
+             git add . (Multiple files)
+ 
+  3. Commit
+    --------
+     - To commit the changes made at staged area
+        CMD: git commit -m "first commit"              [ -m -> message ]
+
+  4. Create Branch
+     --------------
+     - Create a branch in local repository (keep all files in branch)
+        CMD: git branch -M main           [-M -> forceful name change]
+
+  5. Remote Repository to GIT:
+    ---------------------------
+     - Assign remote repository "Lasya1876/S201" to GIT(local) [To make remote repository to local git]
+       CMD: git remote add origin "https://github.com/Lasya1876/S201.git"
+
+  6. Push
+    ------
+     - To push all the files from git(local)
+       CMD: git push -u origin main    [ -u -> upstream]
+
+    NOTE: The above are the commands which helps files to be moved from local to global(remote)
+
+  7. History
+    --------
+     - GIT maintains a track of every record changes to your project
+     - GIT history is used to see what changes are made by whom and when the changes are made
+        CMD: git log  --> it shows the history of commits
+
+             git log --oneline     --> It shows summary of commits with their unique ID
+
+             git show <commit-id>  --> It shows detailed way of specific commit
+
+             git diff              --> It shows unstaged text (file)
+
+             git diff --staged     --> It shows staged text
+
+       NOTE:
+         1. To compare two commits
+               CMD: git diff <commit-1> <commit-2>
+
+         2. To show commit by author name
+               CMD: git log --author="Lasya1876"
+
+         3. To show recent commits (assuming your work for 3 months)
+               CMD: git log --since="2 weeks ago"
+
+  8. Help
+    ------
+     - If we want to learn how a command works or if we forget a certain command and its options
+         CMD: git help <commandname>   -> It displays the document/manual of the command we are looking for.
+                 (OR)
+              git <commandname> --help  -> It displays the document/manual of the command we are looking for.
+ 
+              git <command> -h  ->gives summary of all the commands
+
+              git help --all    ->It gives list of all commands
+ 
+              git help -g       -> It gives guide
+
+  9. Status
+    --------
+     - This commands helps to know the status of current working repository
+         CMD: git status
+
+  10. Revert
+     ---------
+     - Undo the commit made earlier and create a new commit for representing the undo action
+        CMD: git revert <commit-id>
+
+  11. rm
+     ----
+     - to remove files from current working directory / repository
+        CMD: git rm <filename>
+
+  12. Tagging:
+     ----------
+     - A tag is a label or bookmark for a specific commit
+     - Tags are used to mark important changes in our project and also to track the history
+     - It is denoted by V1.0, V2.0, V3.0,.......
+     - Tags are of two types
+        a. Lightweight Tags
+        b. Annotated Tags
+ 
+       a. Lightweight Tag:
+          ----------------
+            It is just a simple name for a commit
+            CMD: git tag <tagname>
+                 git tag V1.0
+
+       b. Annotated Tag:
+         ---------------
+            It stores name, data, and message
+            CMD: git tag -a <tagname> -m "message"
+                 git tag -a V1.0 -m "Version-1"
+
+      NOTE:
+        1. To list all tags
+            CMD: git tag
+
+        2. To show the details of a tag
+            CMD: git show <tagname>
+                 git show V1.0
+
+Working with Branches
+---
+ - In GIT, branch is a separate workspace, where we can make changes and also to try new ideas without affecting the main project
+ - Why Branch is required?
+    - Developing new features
+    - Experimenting new ideas
+ 
+note : creating branch is to be done after git init and git add . and git commit after this need to be in main  branch then shift to new branch 
+  1. Create Branch:
+      - To create a branch
+      - CMD: git branch <branch-name>
+             git branch first
+
+  2. List Branches:
+      - To get the list of all branches
+      - CMD: git branch
+
+  3. Switch between branches:
+      - to switch from one branch to other branch
+      - CMD: git checkout <branch-name-toshift>
+             git checkout first
+ 
+    NOTE: Create a Branch & Switch to branch you created
+        CMD: git checkout -b <branch-name>
+ 
+  4. Add files to newly created branch
+
+      step 1: Initially we need to be in main branch
+               CMD: git checkout main
+
+      step 2: Create a branch
+               CMD: git branch third
+
+      step 3: Switch to newly created branch
+               CMD: git checkout third
+
+      step 4: Add files to branch
+       a. Create File
+           CMD:  echo "Working on Branches" >> b.txt
+
+       b. Add
+           CMD: git add b.txt
+
+       c. commit
+           CMD: git commit -m "fifth commit"
+
+       d. tag
+           CMD: git tag -a "V3.0" -m "Version-3"
+
+       e. Push
+           CMD: git push -u origin third
+
+   5. Merge Branches
+       - To merge two branches
+              (Branch you created + Default branch)
+
+       - In order to merge your branch with the branch with main branch, initially you must be in main branch
+          CMD: git merge third
+                    (branches will be merged)
+
+               git push -u origin main
+
+   6. Deleting Branch
+       - To delete the branches we created
+       - It can be done in 2 ways
+          a. Deleting local branch
+          b. Deleting remote branch
+
+        a. Deleting local branch
+           CMD:
+               git branch -d <branchname>
+               git branch -d third
+
+        b. Deleting branch in remote repository
+            CMD:
+                 git push origin --delete third
+
+   NOTE:
+         1.To list all local repository branches
+           CMD: git branch
+
+         2.To list all remote repository branches
+           CMD: git branch -r
+
+
+
+GIT Collaboration
+---
+ - It refers to the process where multiple developers work on the same project using git
+
+ - Key Elements of Collaboration
+    a. Remote Repository
+        - A central location (GitHub)
+        - Everyone pushes and pulls the code to and from the shared repository
+
+    b. Branch
+        - Developers can create separate branch (workspace) to work on their individual modules
+
+    c. Commit
+        - Changes are saved with message or with tag name describing what is done
+
+     d. push
+        - push sends local changes to remote repository
+
+     e. Pull
+        - Pull gets updates from remote repository to local repository
+
+
+ - Working procedure
+     1. Invitation (1st User)
+         - Remote repository
+         - Settings
+
+     2. Accept invitation (2nd User)
+         - Mail
+         - Accept invitation
+         - Username of 1st user
+
+     3. Clone Repository
+         - git clone https://www.github.com/imasheshk/S201.git
+              (Remote rep will clone to local machine)
+
+     4. Modifications (2nd User)
+         - file created
+             .
+             .
+             .
+         - push
+
+     5. 1st User
+         - check modifications done by 2nd user is reflecting in 1st user repository (remote)
+
+   NOTE:
+    1. When push operation is completed by 2nd User
+         - 1st user can't push any more until and unless he pulls the same
+         - pull
+             git pull
+                (remote repository new files will be reflected to local repository)
+
+    2. Alternative way of implementing pull command
+        - pull  -> fetch + merge
+           CMD:
+                 git fetch origin
+                 git merge origin/main
+
+   Scenario:
+     To work on FSAD project (SDC -1) as a team - GIT collaboration
+ 
+      Step-1: (2nd user)
+          Be ready with FSAD project (Desktop)
+
+      Step-2: (1st user)
+          Create a Remote Repository
+            - send invitation
+
+      Step-3:
+          Accept invitation
+
+      Step-4: Clone (2nd user)
+               cd Desktop>
+                - git clone https://www.github.com/Lasya1876/FSAD-S201.git
+
+      Step-5: (2nd user)
+               Push
+                cd FSAD-S201>
+ 
+               a. Initialization
+                      git init
+
+               b. Staged Area
+                      git add .
+
+               c. Commit
+                      git commit -m "Initial commit"
+
+               d. tag
+                      git tag V1.0
+
+               e. branch
+                      git branch -M main
+
+               f. Remote repository
+                      git remote add origin "https://www.github.com/Lasya1876/FSAD-S201.git"
+
+               g. Push
+                      git push -u origin main
+
+ NOTE: Create a react-app (VS Code) and make sure it is reflecting in GitHub repository
+
+     Step-1: Create a folder
+               (REACT-BRS) -> Desktop
+
+     Step-2: Access this through VS code
+               cd Desktop
+                -cd REACT-BRS>
+                   -code .
+
+     Step-3: Create a remote repository
+               (REACT-BRS)
+
+     Step-4: Create React Application (REACT-BRS)
+                cd REACT-BRS>
+                  npx create-react-app myapp
+                      (app.js)
+
+                NOTE: npm start
+                      https://localhost:3000
+
+                 cd myapp>
+                    git init
+                    git add .
+                    git commit -m "1st commit of REACT app"
+                    git tag V1.0
+                    git branch -M main
+                    git remote add origin "https://www.github.com/Lasya1876/REACT-BRS"
+                    git push -u origin main
+
+          NOTE: React app is now reflecting in GITHUB repository
+
+Remote repositories
+---
+ - It is a shared repository where our project resides.
+ - Key Concepts of Remote repositories:
+    1. collaboration
+    2. Remote repository commands:
+        a. git clone
+        b. git remote add origin "https://"
+        c. git pull
+        d. git fetch(git merge)
+        e. git branch -r(list of all branches from remote repository)
+    3. Remote repository is popularly called as GitHub
+    NOTE:
+     - GIT Actions are the operations which are performed on local repository
+       - a. git init
+         b. git add .
+         c. git commit
+         d. git tag
+         e. git branch
+         f. git push
+    4. GITHUB Pages/GIT Actions:
+        - GITHUB pages are used to implement ci/cd pipelines and to deploy your project in github
+        - GITHUB Pages terminology
+           a. Events - Users or developers uses push and pull operations
+           b. Jobs - Implements what job to be done after code changes
+           c. Runners - Setting of environment to run your job
+           d. Steps - process to be implemented
+           e. Actions - It defines what is to be in the time of deployment
+
+        - Working procedure:
+           - It demonstrates step-by-step procedure of how our project can be deployed in GITHUB
+           Step-1:
+              Push your project to GITHUB repository
+           Step-2:
+              Add YML files
+               myapp(reactapp)
+                 .github/workflows
+                   - ci.yml
+                   - cd.yml
+           Step-3:g
+              Package.json
+               - "predeploy":"npm run build"
+               - "deploy":"gh -pages -d dist"
+           Step-4:
+              Go to terminal, install the following modules to support GitHub pages
+              CMD: npm install gh-pages --save-dev
+                     (gh pages npm)
+           Step-5: CMD(Build)
+                    npm run build
+           Step-6: s
+
+
+    NOTE: What is YML file (.YML)
+           - YML is a type of text file to used to store settings or data in the way that is easy for people to read & write
+           - Often used as an alternative to JSON or XML
+           - Typically uses the .yml or .yaml file extension (both are valid)
+           - YML / YAML file contains
+              1. Events
+              2. Jobs
+              3. Runners
+              4. Steps
+              5. Actions
+
+  Step-1:
+         Get ready with Back End project / App
+            Download from email (or) get your previous sem project
+
+  Step-2:
+         Download & Install Eclipse (Enterprise Java & Web Developer)
+         MYSQL
+
+  Step-3:
+         Import Ecommerce backend project using Eclipse IDE
+
+  Step-4:
+         application.properties
+          - change port number to 7070
+          - give username and password
+
+         NOTE: Make sure the name of the database in MySQL(which we create) is same as database name in application.properties
+
+         NOTE: Create a database in MYSQL (ecommerce)
+
+ Step-5: Run the application
+          ecommerce-backend
+            - src/main/java
+               -EcommerceApplication.java
+                  (Right click on this file -> Run as java application)
+
+ Step-6: Insert data (mysql)
+         Insert into ecommerce values (111, "mobile", path, "samsung",200000);
+
+ Step-7: Push the ecommerce-backend project from local to remote
+           cmd - cd Desktop
+                 cd ecommerce-backend
+
+           code .
+ 
+           VS -> terminal
+                  -> git init
+                     git add .
+                     git
+
+5. Application Deployment on Cloud
+  ----------------------------------
+    - AWS / GCP / M.AZ
+
+   a. AWS Account Creation
+
+
+Step-2: AWS Console login
+       - search for EC2
+       - Left panel (Instances)
+       - Launch Instance (create)
+           - Name: machine1
+             OS: Linux
+           Instance Type: t3.medium
+           Config Storage: 20
+           Network settings: Firewall
+                             - select existing group
+                               - default
+           key-pair: default value
+                             Launch instance
+ 
+      b. Add security group to EC2 instance
+          - Click on EC2 instance ID
+          - Left Panel (Network settings)
+          - security groups
+             - security group id
+                click on id
+             - inbound rules
+
+             - delete existing rule
+             - add rulee
+                type: all traffic
+                source: anywhere ipv4
+
+      c. Add Elastic IP
+           - Left panel (network & security)
+               - elastic ip
+               - allocate elastic ip address
+               - allocate
+
+            - click on elastic ip address
+                - associate ip address
+                - instance (radio button - highlighted )
+                - machine1
+                                    associate
+
+            - Goto instance (left instance)
+               -click on instance id
+                - check whether ipv4 address is assigned or not
+
+    STEP 3: Create database (RDS)
+             - search (RDS)
+             - Create database
+                - standard
+                - MySQL
+                - templates: free-tier
+                - cred settings:
+                    Name: database-1
+                    Master pwd: adminadmin
+ 
+                - connectivity
+                    .public access
+
+                - click on database-1
+                     check end point
+ 
+    step 4: Install tomcat & Jenkins in AWS
+             a. Tomcat
+ 
+
+ sudo
+  su - super
+  yum - yellowdog update maven
+  curl is used to unzip
+  allowerasing -> rectifies all the errors
+ 
+
+    Step-4: Install Tomcat & Jenkins in AWS platform
+              a. Tomcat
+                   - Install required packages
+                   - Download and setup tomcat (Refer to notes)
+                       wget - to get or download from website, 9.0.89 version
+
+                   - start tomcat
+                      - run http://<public-id>:9090                13.62.35.215
+
+              b.Jenkins
+                   - port: 8080
+                   -
+
+    Step-5: Installations of Plugins & Tools in Jenkins
+
+              sudo -i
+              tomcat9/bin
+              ./startup.sh
+
+              - Available plugins
+                 1. git push
+                 2. pipeline:multibranch with defaults
+                 3. maven
+                 4. node js
+
+              Tools:
+                     Java 17
+                       - AWS (path)
+                     Maven
+                       - AWS (path)
+                     Node JS
+
+     Step-6: Create a GITHUB repository inorder to push my project
+
+     Step-7: Go to project back end (crud_back)
+                 GitHub
+                  - crud_back
+                    - src
+                      - main
+                        - resources
+                          - application.properties
+                               1. database-source : localhost must be replaced with db-enpoint url
+                               2. username: admin
+                               3. password: adminadmin
+
+     Step-8: Go to project front end (crud_front)
+                   - App.jsx
+                     - baseURL
+                       - localhost replace with IP address
+
+     Step-9: Create a job in Jenkins to run the application
+
+Jenkins Architecture
+---
+ - Jenkins follow Master-Agent architecture (earlier popularly called Master-Slave) that helps in distributing work loads across multiple systems
+    1. Jenkins Master
+        - It acts as an controller
+        - It starts hosting the Jenkins Web (Jenkins UI)
+        - It schedule builds based on triggers
+        - Monitoring build results and logs back to Jenkins UI
+
+    2. Jenkins Agent(Node)
+        - Agents(earlier called slaves) are machines connected to the master Jenkins
+        - Executing the build tasks assigned by the master
+        - Running specific jobs
+        - Sending build results back to master
+
+    3. Communication between Master and Agent
+        - Jenkins Master and Agent will communicate through
+            1. JNLP (Java Network Launch Protocol)
+            2. SSH (Secure Shell)
+            3. Windows Service
+            4. Docker / Kubernetes Plugin
+
+    4. Types of Agent Configuration
+        a. Permanent Agent
+            - Always connected by default in order to execute jobs
+        b. On Demand Agent
+            -Created dynamically based on requirements
+ 
+
+                                                          MODULE-3
+           ---------------------------------------------------------------------------------------------------------------------------------
+                                                          DOCKER
+                                                     ------------------
+ 1. Introduction to Docker
+ 2. Docker installation
+     - Local installation(Docker.Desktop)
+     - Account Creation (Docker Hub)
+ 3. Docker Architecture
+ 4. Application deployment on premise
+     - Front End
+     - Back End
+     - Pipeline
+ 5. Application deployment on cloud
+     - AWS
+ 
+
+1. Introduction to Docker
+---
+ - Docker is a platform that helps developers package, ship, and run applications inside containers.
+ - Docker is a tool that let you "box" an application with everything it needs (code, library, settings), so it consistently runs on any machine
+ NOTE: Virtualization vs Containerization
+   - Both Virtualization and Containerization helps you to run multiple application or environments on the same hardware but they work differently
+   Virtualization
+   --------------
+    - It creates multiple virtual machines (environments)
+    - Each VM, runs on an full operating system
+    - VM are a heavy because they include an entire OS to run
+    EX:
+        - Running windows and Linux VM's on same physical server
+
+   Containerization
+   ----------------
+    - It uses a container (like Docker) to run applications
+    - Container shares the host OS to run applications
+    - Containers are light weight and fast enough because they don't need a full OS
+    EX:
+       - running multiple applications on same OS without overhead
+
+ - How Docker works:
+   - Docker is a container (also known as image) that simplifies the creation and management of containers.
+   - It lets you
+      1. Build your application with all dependencies and convert into a docker image
+      2. Run that image as a container anywhere Docker is installed
+      3. Ensure your application behaves same as that on your machine or server or cloud
+      4. Docker includes
+          a. Docker Engine
+              - The software that runs container
+          b. Docker Hub
+              - A public repository where you can find or share container images
+          c. Docker file
+              - A text file with fixed instructions to build a docker image
+
+  - Benefits of Docker:
+    - Portability
+    - Consistency
+    - Efficiency
+    - Speed
+    - Scalability
+    - Isolation
+    - Simplified CI/CD
+
+  - Use Case of Docker in industry:
+    - CICD
+    - dev/test/deploy
+    - Microservices
+    - Bigdata and machine learning
+    - Hybrid cloud
+
+3. Application Deployment On Premise
+---
+  1. Front End deployment
+      Step-1:
+              Create a folder on your desktop(frontend[DockerFE])
+      Step-2:
+              Access the same through an editor (VS Code)
+               > code .
+      Step-3: Install node modules
+              DockerFE
+               - new terminal
+                  -npm install
+      Step-4: Create a React App (Vite React App)
+               npm create vite@latest myapp
+      Step-5: Add Docker Extension (docker dx) in VS Code & run the application
+      Step-6: Create a dockerfile(text file) in your application
+               myapp -> create new file -> dockerfile
+
+                 FROM node:22
+                 WORKDIR /app
+                 COPY package*.json ./
+                 RUN npm install
+                 COPY . .
+                 EXPOSE 5173
+                 CMD ["npm", "run", "dev"]
+
+      Step-7: Build docker Image
+                 docker build -t appimage .
+      Step-8: Run the image (container)
+                 docker run -p 5173:5173 appimage npm run dev -- --host
+
+   Application Deployment on Premise
+    a. Front End Deployment (Multi Stage ) (Recommended)
+	
+        Step-6: Create dockerfile.one(txt file) in your application
+                 myapp -> create new file -> dockerfile.one
+ 
+                Stage 1: Build
+                          FROM node:22-alphine AS builder
+                          WORKDIR /app
+                          COPY package*.json ./
+                          RUN npm install
+                 COPY . .
+                 EXPOSE 5173
+                 CMD ["npm", "run", "dev"]
+
+
+                Stage 2: Run on server(nginx)
+                    FROM ngnix:alpine
+                    RUN rm -rf /usr/share/nginx/html/*
+                    COPY --from=builder /app/dist /usr/share/nginx/
+                    EXPOSE 80
+                    CMD ["nginx", "-g", "daemon off;"]
+ 
+ 
+
+                image build - docker build -f dockerfile.one -t appimage2 .
+                to run - docker run -p 3001:80 appimage2
+
+
+  NOTE:
+    1. Push the image from local (Docker Desktop) to Docker hub
+       Step-1: Create a repositor in Docker Hub
+                 hub.docker.com
+       Step-2: push image to docker hub
+         docker tag appimage2 lasya1876/repo1:hubimage2
+
+    2. Pull image
+       Step-1: Goto dockerhub
+                - tags 
+
+2. Back End Deployment 
+  --------------------
+    1. Without Volume
+    ------------------
+     Step-1: Download Docker Backend project(ecommerce)(from email) and keep on Desktop
+     Step-2: Access your Back-End project from VS Code
+     Step-3: Docker image Build and Run(dockerfile.one)
+              - Build
+              - Run
+              FROM maven:3.9-eclipse-temurin-21 AS build
+              WORKDIR /app
+              COPY pom.xml .
+              RUN --mount=type=cache,target=/root/.m2 mvn -B -DskipTests dependency:go-offline
+              COPY src ./src
+              RUN --mount=type=cache,target=/root/.m2 mvn -B -DskipTests clean install package
+
+              FROM eclipse-temurin:21-jre-alpine
+              WORKDIR /app
+              COPY --from=build /app/target/*.jar app.jar
+              ENV JAVA_OPTS=" "
+              EXPOSE 8081
+              ENTRYPOINT ["sh","-c","java $JAVA_OPTS -jar app.jar"]
+
+     Step-4: Docker YML file (docker-compose.yml)
+              services:
+  db:
+    image: mysql:8.0      
+    container_name: ecommerce-db
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: ecommerce
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1", "-uroot", "-proot"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    volumes:
+      - db_data:/var/lib/mysql   
+
+  backend:
+    build:
+      context: .
+      dockerfile: dockerfile.one
+    container_name: ecommerce-backend
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      SERVER_PORT: 8081
+      SPRING_DATASOURCE_URL: jdbc:mysql://db:3306/ecommerce?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC
+      SPRING_DATASOURCE_USERNAME: root
+      SPRING_DATASOURCE_PASSWORD: root
+    ports:
+      - "8081:8081"
+    restart: unless-stopped
+
+volumes:
+  db_data:
+
+     Step-5: Build docker image
+              docker compose up -d --build 
+               up - create image
+               down - delete image
+
+             (Two images must be generated 1. ecommerce-db, 2. ecommerce-backend)
+
+     Step-6: Open MySQL database through Docker
+               docker exec -it ecommerce-db mysql -uroot -proot
+     
+               mysql> show databases;
+                      use ecommerce;
+                      show tables;
+                      select * from products;
+                      INSERT INTO products(name, category, price, image_path) VALUES ('A','computer',1200.00,'game.jpeg');
+                      select * from products;
+                      exit;
+                      docker compose down
+                      docker compose up -d --build
+                      
+   b. Database with volume
+         - The entire process is same as Database without service 
+
+              volumes:
+                  MySQL data:/var/lib/
+              In last line if db_data: doesn't work
+                   mysql_data:{}
+    TASK-7:
+     -----
+     Docker Front End Deployment for project "CRUD"
+     task-8: backend deployment for crud
+     task-9:fullstack in docker
+
+  Full Stack Application Deployment
+   a. Using Docker Desktop
+   b. Using GITHUB
+   c. Using GIT Actions
+
+  Using GIT Actions
+  ------------------
+    Step-1: Take FS Project(DockerFSGA) contains FE & BE 
+             docker-ecommerce-frontend
+             docker-ecommerce-backend
+
+    Step-2: Push frontend project to GIT repository
+            https://github.com/sanjana89989/DOCKER-ECOMMERCE-FRONTEND
+    Step-3: Push back end project to GIT repository
+            https://github.com/sanjana89989/DOCKER-ECOMMERCE-BACKEND
+
+    Step-4: Create a folder naming as "docker_files" in your fullstack project(DockerFSGA)
+            It must contain 
+             a. Docker.frontend
+             b. Docker.backend
+             c. docker-compose.yml
+             d. nginx.conf
+             e. Create a folder named ".github"
+                  - create a folder named "workflows"
+                      - place deploy.yml here
+                      interface b/w git pages and docker
+
+    Step-5: Now push this folder (docker_files) to GIT repository
+               docker-files-s201
+
+    Step-6: Access AWS Management Console
+             - create EC2 instance
+                search EC2
+                 - Name: machine-201
+                 - os: ubuntu
+                 - Type: t3.small
+                 - Key-Pair
+                    - create new kp201
+                 - Network: All 3 check boxes(SSH, HTTPS,HTTP)
+                 - Storage: 20
+
+    Step-7: Now access this EC2 instance in order to add inbound rules under a category named security groups 
+             - Click on instance ID
+                - Security groups (left side panel)
+                  - Click on security group id
+                    - Click on in bound rules
+                      - Add 2 rules
+                         1. customTCP -> 8081(port numer of be) -> ipv4
+                         2. MYSQL/Aurora -> 3306 (db) -> ipv4
+
+    Step-8: Now go to GitHub repository inorder to make changes in frontend & backend project (change -> localhost MUST be replaced with EC2 instance DNS)
+ 
+             public DNS : ec2-13-221-253-164.compute-1.amazonaws.com
+
+             FE -> src -> services
+                            - product
+                            - auth
+                            - cart
+
+             BE -> src -> application.properties
+
+    Step-9: Now access docker-files-s201 repository where all docker files and compose files are available
+             Settings 
+               - secrets and variables
+                 - actions
+                   - Add 2 keys
+                       1. EC2_HOST
+                           IP address of EC2 instance ( 13.221.253.164)
+                       2. EC2_SSH_KEY
+                           .pem file
+
+   Step-10: 
+
+
+
+
+
+
+                 
+
+
+
+
+
+ MODULE-4 : Kubernetes (K8s)
+                                         -------------------------------------------------------------
+1. Introduction to K8s
+2. Enable K8s in Docker
+3. K8s Architecture
+4. Application Deployment on Premise
+      - FE Deployment
+      - BE Deployment
+      - FS Deployment
+5. Application Deployment on Cloud
+      - AWS
+
+
+
+1. Introduction to Kubernetes
+-----------------------------
+ - It is an open-source platform used to automate the deployment process, scaling(load-balancing) & management of containerized application
+ - K8s is like a container orchestra conductor - it organizes how, when and where containers run so that everything will work together smoothly
+    EX: 
+        Imagine you have many musicians(containers) 
+        K8s act as an conductor who ensures
+          a. Each musician play at right time (container scheduling)
+          b. If someone stops playing (containe fails), another replaces him. It is called as self healing(container replacement).
+          c. In order to make the music stays balanced (Load Balancing - Scalability)
+ - Why K8s
+   -------
+    - Challenges of Docker
+       a. Manual Deployment is error-prone
+       b. Difficult to manage multiple containers
+       c. Scaling & Healing are very complex in Dockers
+ 
+    - K8s solves all these
+       a. automatic deployment
+       b. automating container management
+       c. ensuring high scalability, high availability & high reliability 
+
+    - History & Origin:
+       - Developed by Google and hand overed to CNCF(Cloud Native Computing Foundation)
+       - Inspired by Google's internal system called "Borg"
+       - The name Kubernetes comes from a Greek word - "pilot" 
+       - K8s - shortcut name [First letter in caps, no.of chars btw first and last char, last letter]
+
+    - Features of K8s:
+       - Auto-scaling
+       - self-healing
+       - networking & service discovery
+       - workload scheduling
+       - storage management
+       - load balancing
+     
+    - Real-world Applications:
+        a. web apps
+        b. Microservices
+        c. CICD 
+        d. Hybrid cloud deployment

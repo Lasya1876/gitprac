@@ -1,0 +1,227 @@
+C-LANGUAGE
+---
+
+INTRODUCTION IN C
+---
+  -It is a General purpose language (used in various factions like compilers ,embedded systems ,os it used in various purposes)
+  -It comes under Middle -level languages(combination of high level and low level)
+  -it helps to build os software's
+  -From "C" many high level languages are evolved ,so called "MOTHER LEVEL LANGUAGE"
+  -it is a basic level and easy and efficient to use and more powerful language
+
+
+
+HISTORY OF C
+---
+-at olden days first invented language was "B" ,which is not powerful enough
+-At 1970 "Denis Ritchie" developed a C code to overcomes "B" limitations
+- he created a "UNIX OPERATING SYSTEM" in c code
+-Later it becomes popular then used in many industries
+
+FEATURES  OF C LANGUAGE
+ -----------------------------------------
+
+with a portable  nature (can run in man machines)
+it having a low level acces ,can easily access the pointers (can access the variable and give the address to them directly storing in memory )
+easy to handle ,fast and efficient with c
+it can be divided to many functions so "structured language"
+it supports both system level programming and application based programming
+it is simpler syntax , making it easier to understand to everyone & flexible
+
+
+note: int x=10; *ptr = &x; means &x means gives address which stores the value of 10 in that address in memory
+
+
+
+.C files,.obj files & .exe files
+---
+
+.c files (instructions in English)
+---
+      -where the c code is written , The .c extension is mainly for humans and compilers to recognize not for system
+       -ex : Humans: “Oh, this is a C program file."
+             Compiler (like gcc): “Okay, I must treat this as a C source file.”
+      -file extension tells the compiler what kind of code it is, but the CPU still can’t execute .c directly.
+
+.obj files (machine-readable chunks)
+---
+
+      -When you compile the .c file with a compiler (like GCC), it gets translated into machine code, but not yet complete.
+      -This machine code is stored in a .obj (Windows)
+      -If your program uses multiple .c files, each gets its own .obj file
+      -ex:gcc -c hello.c   # creates hello.obj (Windows) #
+
+.exe files (computer can run it directly)
+---
+      -The linker combines one or more .obj files and necessary library files into a final .exe file (Windows)
+      -The .exe is machine-readable only (not for humans).
+
+
+
+full flow :hello.c  →  (Compiler)  →  hello.obj  →  (Linker)  →  hello.exe
+
+EXECUTIONAL PROCEDURE OF C IN WINDOWS AND LINUX
+------------------------------------------------
+-Here how the code will run and calling the printf from libraries will be explained
+
+  -source code - given code
+
+  -preprocessing - the 1st step before compilation it occurs
+                 -The preprocessor handles lines starting with # (like #include, #define, #ifdef)
+                 -the whole content of stdio.h is copy-pasted into your code during preprocessing.
+                 -but it can't call the printf lib directly here 
+ 
+ -compilation   - Compiler translates the preprocessed C code → assembly language (assembly code  ex: mov x 10)
+                                                                                                      add y 10)
+  
+
+  -assembly     -Assembler converts assembly → machine code in an object file(hello.obj file)
+                -ex: assembly code to binary code with .obj file
+                -Assembly also does not bring in the real code for printf. It only says instruction , “I need printf, go find it later.”
+ 
+  -linker       -Linker combines your object file(home.obj) with libraries(lib./ .a)  and produces a PE (Portable Executable) file hello.exe.
+                -here It searches in libraries  to find the actual implementation of printf.
+                -Copies the printf machine code directly into your .exe 
+  
+
+flow ex:
+preprocessing-> bringing <stdio.h> entire code
+compilation->changes the (c )code to (mov a 10) 
+assembly->mov a 10 changes to 0110011 with .obj file 
+linker->attaching all codes from lib to executable code (printf code attached) .exe file
+
+
+TRANSLATORS
+-------------
+The process were the human level language converts into machine level language 
+-In three diff types
+   
+1.Compilors 
+------------
+    -The compilation process in C is not a single step — it has multiple stages:
+    -translates whole human level code into machine code directly before running(.c->.obj->.exe )
+    -It creates an executable file (.exe file) that can run without the source code.
+    -here 1st compilation and execution 
+    -compilation occurs before running 
+    -Errors are shown after compilation
+    -After that, you can run the program many times without recompiling.
+    
+    ex: gcc compiler in c
+
+
+
+note :   The compiler alone does not produce the final machine code executable — the toolchain (compiler + assembler + linker) does.
+         But in simple teaching, people often say “compiler” to mean the entire translation process. 
+       
+2.interpretors
+--------------
+   -interpretor translates human level code to machine level code in line by line translating
+   -it does not create an .exe file directly executes each step 
+   - here translation and execution done simultaneously
+   - the error stops the program at that line
+   -ex:python code
+
+
+3.assemblers
+-------------
+   -translates assembly language into machine code (mov a 10 to 011010)
+   -output is just obj.files 
+   -it is important that cpu can understand only binary
+   ex:nasam ,masm
+
+
+
+
+ALGORITHMS
+----------
+  -it is a step by step procedure to solve a problem
+  -it is a blue print of the program
+  -it is about what to do not how to do
+  ex: 1.start
+      2.input a,b;
+      3.sum =a+b;
+      4.printf(sum);
+      5.stop
+
+
+PROGRAMS
+--------
+   -implementation of an algorithms 
+   -a program is actually what we run on computer
+   -three step process(input, process ,output) 
+   -any basic addition code
+
+FLOWCHART
+---------
+  -it is a pictorial representation of an algorithm
+  -these help us to planning and debugging
+  -these makes us easy to visualize the algorithm
+  -oval (Start/stop)
+  -parallelogram (Input/Output)
+  -rectangle (Process)
+  -conditions (diamond)
+
+STRUCTURE OF C PROGRAM
+----------------------
+Documentation section : #comment line 
+header section /preprososer directives: #include<stdio.h> I/O library or standerd library headers
+                                        ex :just for calling or declaring a prototype of printf() not giving complete code
+
+main section : main () where variables,logic and statements were there
+return statement : return 0;
+
+FIRST C PROGRAM
+----------------
+
+#include <stdio.h>
+int main() {
+    printf("Hello, World!\n");
+    return 0;
+}
+
+-The traditional first C program is Hello, World!, used to test the compiler and syntax
+-#include<stdio.h> this header uses for i/o functions ex :just for calling or declaring a prototype of printf() not giving complete code 
+-main() is used for starting point of execution
+
+
+TRACE
+------
+-Tracing means manually executing the program line by line to check the logic is correct or not 
+-Tracing helps detect logical errors early.
+
+
+COMPILE
+--------
+The compilation process in C is not a single step — it has multiple stages:
+
+-preprocessing -Handles #include, #define, macros, removing comments.
+               Example: #include <stdio.h> is expanded to all declarations inside stdio.h.
+-compilation -convert c code -> assembly code
+-assembling - convert assembly code  -> binary (.obj file)
+-linking -linking obj files with library functions (.exe file)
+
+
+EXECUTION (RUN TO PROGRAM)
+---------------------------
+-now executional file is run by the os
+
+-OS gives memory to program or.c file
+-cpu begins execution from main memory
+-When printf calls it jumps  into c library for implementation of printf
+-printf converts your format string + arguments into characters and writes them to stdout (screen or file).
+-run ends at return 0
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ 

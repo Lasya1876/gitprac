@@ -1,0 +1,2945 @@
+                                  Module -1
+                           -----------------------
+                               Basics of FE
+                              --------------
+
+list of concepts
+----------------
+
+1.HTML
+    -introduction
+    -HTML tags
+    -link files to HTML
+
+2.CSS
+   -introduction
+   -types of CSS
+   -Box object model
+
+3.JavaScript
+   -introduction
+   -variables
+   -Datatypes
+   -operators
+   -control sturctures
+   -functions
+   -browsers object model
+   -document object model
+   -form validations
+   -javascript Es6
+   
+4.Bootstrap
+  -Introduction
+  -how to use Bootstrap
+
+
+
+
+ HTML
+-----
+INTRODUCTION
+--------------
+
+Web Application
+
+  - srec
+
+
+
+
+-HTML stands for Hyper Text Markup Language
+-HTML used to create static Web pages
+-HTML was introduced by Tim Berners Lee (INTERNET)
+  
+ NOTE:=   c        ->   Dennis Ritche
+          c++      ->   Ben Stroustrup
+          Java     ->   James Gosling
+          Python   ->   van Guido Rossum
+          Internet ->   Tim Berners Lee
+          Keyoard  ->   qwerty
+
+
+-HTML means 
+  Hyper text /Hyper link:
+
+        the web pages  are linked to each other throgh a link ,which denotes in  underlined 
+
+  Markup Language:
+
+       it refers to document which tells the browser how to structure its display
+
+
+-specifications of HTML/ Versions of HTML
+ 1.HTML 1.0
+ 2.HTML 2.0
+ 3.HTML 3.2
+ 4.HTML 4
+ 5.HTML 5 (latest version)
+
+-Advantages of HTML 
+  1.Easy to Understand
+  2.User-Friendly
+  3.open source
+  4.Flexibility
+  5.Trouble shooting is easy
+  
+
+  -HTML Structure
+------------------------
+
+
+  <!HTML Document>
+ <html>
+     <head>
+           <title> </title>
+     </head>
+
+    <body>
+
+   </body>
+
+ </html>
+
+
+NOTE:
+
+HTML tag :
+    any word encloses with in angular bracets 
+html ELEMENT:
+    complete formats of HTML tags
+                  -OPEN tag
+                  -content
+                  -closed tag
+
+
+HTML example program:
+------------------------  
+  p1.html
+ --------
+<!first HTML program>
+<html>
+ <head>
+   <title>first web page </title>
+</head>
+      <body>
+          hello one
+     </body>
+</html>
+
+
+
+HTML tags
+----------
+-Text Formatting Tags
+-Anchor Tag
+-Image Tag
+-Audio Tag
+-Vedio Tag
+-list Tag
+-Table tag
+-Form tag
+
+
+1.Text  Formatting Tags
+-------------------------
+ a.Heading Tag
+--------------
+    -Purpose:Heading
+    Denoted:<h1>or<h2>......<h6>
+ex:
+
+ p2.html
+ --------
+<!first HTML program>
+<html>
+ <head>
+   <title>heading </title>
+</head>
+      <body>
+         <h1> welcome to fsd</h1>
+     </body>
+</html>
+
+
+NOTE: feauture of HTML 5
+  no need to follow the entire structure of HTML ,instead <h1> welcome to fsd</h1> is enogh from above code shrtcut
+                                                         -----------------
+
+b.Paragraph tag
+ ---------------
+
+   purpose :to display the content in paragraph manner
+   Denoted:<p>e
+     ex:p3.html
+
+       <p>ram and sita were partners in project
+        ram is a gud guy
+        sita is also good girl<p>
+
+c. preformatted Tag
+----------------------
+         Purpose: Preformatted
+         Denoted: <pre>
+         Ex: p4.html
+         ------------
+             <pre>Ram is Good Boy.
+                 Sita is good girl.
+                 we are in FSD Class.</pre>
+d. Break Tag
+-------------
+       Purpose: Break 
+       Denoted: <br>
+       Ex: p5.html
+      
+       <h1> Ram is Good Boy <br> Sita is Good Girl</h1>
+      Note: Break Tag don't have end tag.
+
+e. Bold Tag
+------------
+        Purpose: Bold
+        Denoted: <b>
+
+        Ex: p6.html
+   <b> Hello World </b>
+
+f. Italic Tag
+--------------
+       Purpose: italic
+       Denoted: <i>
+
+       Ex: p7.html
+      <h1><i>Welcome</i></h1>
+
+ g. underlined tag
+ -------------------
+     purpose :underline 
+     Denotion:<u>
+
+        ex p8.html
+     <u>welcome to fsd</u>
+ h.Big tag
+--------------
+     purpose:Big
+     Denoted:<big>
+ 
+     EX:p9.html
+   <big>hello fsd</big>
+  
+i.small tag
+------------
+     purpose:small
+     Denoted:<small>
+
+    Ex:p10.html
+   <small> hello fsd</small>
+
+
+j.Strike Tag
+-------------
+     purpose:Strike
+     Denoted:<Strike>
+
+     Ex:p11.html
+    <strike>hello fsd</strike>
+  
+
+k.Delete Tag
+-------------
+    purpose:Delete
+    Denoted:<del>
+
+    Ex:p12.html
+   <del>Welcome</del>
+  
+note:del and strike tags gives same output
+
+l.Mark  Tag
+------------
+    Purpose:Mark /Highlight
+    Denote:<mark>
+
+    Ex: p13.html
+   <mark>Welcome</mark> 
+
+m.Superscript Tag
+------------------
+     Purpose:Superscript
+     Denote:<sup>
+
+     Ex: p14.html
+    <h1>S<sup>3</sup></h1>
+
+n.subscript Tag
+--------------
+     Purpose:Subscript
+     Denote:<sub>
+     ex p15.html
+    <h1>S<sub>3</sub></h1>
+
+
+o.Insert Tag
+--------------
+    Purpose:Insert
+    Denote:<ins>
+    ex p16.html
+   <h1>computer science <ins>&</ins> engg</h1>
+
+p.horizantal Tag
+------------------
+   Purpose:horizantal line
+   Denote:<hr>
+   ex p17.html
+  <hr>welcome</hr>
+
+q.Marquee Tag
+--------------
+   purpose:Text movement
+   Denoted:<marquee>
+
+ types: slide , alternate ,scroll
+       ex: <marquee behaviour = " slide"> hello </marquee>
+
+      ex:p18.html
+   <marquee> welcome to hello</marquee>
+
+-to get undernine
+<marquee><u> welcome to hello</u></marquee>
+
+
+ NOTE:Attributes
+     ------------------
+     -it defines the property of a tag
+     -Attribute Must have
+      a.name
+      b.value
+
+     syn:<tagname attrname="aatval"> text</tagname>
+
+
+      example:p19.html
+
+     <body bgcolor="orange">
+     <h1> HTML tags</h1>
+     </body>
+
+2 .Anchor Tag
+---------------
+
+ purpose:Hyper Links
+ Denoted:<a>
+
+        Ex:p20.html
+        <a href="https://www.google.com">Google</a>
+
+
+3.Image Tag
+-------------
+     purpose:Image
+     denoted:<img>
+         note:no end tag
+
+         Ex:p21.html
+<img src="C:\Users\sanja\OneDrive\Pictures\Screenshots\abc.png" height=400 width=500>
+
+
+
+4.Audio Tag
+-------------
+     purpose:Audio files
+     denoted:<audio>
+                 <source>---</source>
+             </audio>
+
+         Ex:p22.html
+
+                <audio controls>
+
+                  <source src=""> </source>
+
+                  </audio>
+
+
+5.Vedio tag
+-------------tgesz
+purpose:video file
+denoted:<video>
+           <source></source>
+        </video>
+
+
+ex :p23.html
+     <vedio controls>
+     <source src="></source>
+     </vedio>
+
+
+6.List Tag
+-----------------
+   purpose:List-> Collection of items
+   Denoted:<list>
+   note:three types of lists
+      a.unordered list
+      b.order list
+      c.descriptive list/definition list
+ 
+
+  a.Unordered list
+------------------
+     purpose:list of items without order
+     Denoted:<ul>
+            -------<li>
+    
+    ex:p24.html
+    <h1>list of departments in klu</h1>
+     <ul type="square">
+          <li>cse</li>
+          <li>ece</li>
+          <li>csit</li>
+          </ul>
+b.Ordered List:
+-------------------
+Purpose: Display items with specific order
+Denoted:<ol>
+         --------<li>
+     ex: p25.html
+
+ <ol type="A" start="24">
+<li>sanju</li>
+<li>lasya</li>
+<li>siva</li>
+<li>reddy<li>
+</ol>
+
+
+c.Descriptive List/Definition List
+--------------------------------
+ Purpose: To describe specific term
+ Denoted:
+
+    <dl>
+        ------<dt> - side heading
+        ------<dd>- content
+
+ex:p26.html
+
+<dl>
+
+<dt>Branches</dt>
+<dd>bt</dd>
+<dd>ce</dd> 
+
+</dl>
+
+ 
+
+7.Table Tag:
+   purpose:To display content in the form of table
+   Denoted:<table>
+               ------<caption> ->Table name
+               -------<tr>     ->Table Row
+              -------<th>      ->Table heading
+              -------<td>      ->Table Data  
+ex:p27.html
+
+  <body bgcolor="yellow">
+<table border =2 align "center" cellspacing=10 cellpading=10>
+<caption><h1> <font color ="blue">student info </font> </h1></caption>
+<tr align ="center>
+<th>ID</th>
+<th>NAME</th>
+<th>CGPA</th>
+</tr>
+
+<tr bgcolor="orange" align ="center">
+<td>111</td>
+<td>sanju</td>
+<td>9.6</td>
+</tr>
+	
+<tr bgcolor="white" align= "center">
+<td>112</td>
+<td>lasya</td>
+<td>9.9</td>
+</tr>
+
+<tr bgcolor="green "align= "center">
+<td>13</td>
+<td>siva</td>
+<td>9.1</td>
+</tr>
+
+</table>
+
+</body>
+
+Note:HTML Tag  ->font
+
+
+8.Form Tag:
+-------------
+ purpose: to create form
+Denoted:<form>
+ NOTE:
+  -Form is a collection of data from user
+ -To create a form,we need to understand the different form elements that can used in a form
+ -The different form elements are
+  1.input
+  2.select
+  3.textarea
+
+   
+    1.Input
+------------
+            - This is a form element which is used to provide input
+            - The different input elements are 
+                a. text
+                b. radio
+                c. button
+                d. checkbox
+
+
+
+     a.text
+     -------
+       Purpose: to create a text box to fill user details 
+         
+             First Name:<input type="text" name="fn"/><br>
+             Last Name:<input type="text" name"ln"/><br>
+             Mobile Number:<input type="number" name"mb"/><br>
+             Email:<input type="email" name"em"/><br>
+             DOB:<input type="date" name"dob"/><br>
+
+ex p28.html
+
+         <body>
+         <h2>registration file</h2>
+          <form>
+
+          First Name:<input type="text" name="fn"/><br>
+          Last Name:<input type="text" name"ln"/><br>
+          Mobile Number:<input type="number" name"mb"/><br>
+          Email:<input type="email" name"em"/><br>
+          DOB:<input type="date" name"dob"/><br>
+
+          </form>
+          </body>
+
+
+      b. Radio
+     -----------
+purpose: to get round  selection option 
+
+                 Gender: <input type="radio" name="gender" value="female">Female
+                         <input type="radio" name="gender" value="male">Male
+
+
+      c.Button
+     ---------
+     Ex:p29.html
+    
+ <input type="button" value ="Register"/>  note:submit and button has same output
+ <input type="submit" value="Register"/>
+ <input type="reset" value="Clear">
+
+      d.Checkbox
+
+   EX:p30.html
+
+Fav Courses:<input type="checkbox" name="cb" value="AOOP"/>AOOP
+           <input type="checkbox" name="cb" value="DAA"/>DAA
+           <input type="checkbox" name="cb" value="FIS"/>FIS
+
+
+      
+                       
+
+
+
+2.SELECT :
+-------------
+     -This form is used to drop down menu
+
+ Ex :p31.html
+
+Branch:
+        <select>
+        <option>none</option>
+        <option>BT</option>
+        <option>ce</option>
+        <option>CSE</option>
+         </select>
+
+3. Textarea
+           - This is used to provide larger text as input
+           Ex: p32.html
+             -----------
+               Address:<br>
+               <textarea>
+               </textarea>
+
+COMPLETE FORM TAGS IMPLEMENTATION:
+-------------------------------------
+ 
+
+ EX:completeformtag.html
+-----------------
+
+<body>
+<h2>registration file</h2>
+<form>
+ First Name:<input type="text" name="fn"/><br>
+ Last Name:<input type="text" name"ln"/><br>
+ Mobile Number:<input type="number" name"mb"/><br>
+ Email:<input type="email" name"em"/><br>
+ DOB:<input type="date" name"dob"/><br>
+
+ <input type="radio" name="gender" value="female">Female
+ <input type="radio" name="gender" value="male">Male<br>
+
+
+Fav Courses:<input type="checkbox" name="cb" value="AOOP"/>AOOP
+           <input type="checkbox" name="cb" value="DAA"/>DAA
+           <input type="checkbox" name="cb" value="FIS"/>FIS<br>
+Branch:
+<select>
+<option>none</option>
+<option>BT</option>
+<option>ce</option>
+<option>cse</option>
+</select><br>
+
+ Address:<br>
+               <textarea>
+               </textarea>
+<br>
+
+<input type="button" value ="Register">
+<input type="reset" value="Clear">
+
+
+</form>
+</body>
+
+ 
+NOTE:
+        
+     NOTE:
+        1. div 
+        2. section
+        3. iframe 
+        4. header
+        5. footer
+        
+      1. Div Tag:
+            - The div tag is used for grouping of information.
+            - Header file is not a must for the div tag.
+            Ex: p33.html
+               ----------
+                <body>
+                  Helloooo
+                  <div id="1">
+                  Welcome to div1
+                  </div>
+                  <div id="2">
+                   Welcome to div2
+                   </div>
+                   </body>      
+      2. section Tag:
+            - The section tag is used for semantic grouping of information.
+            - Header files are used in the section tag to specify the related contents of the section.
+            Ex: p34.html
+               ----------
+                <body>
+                 <div>
+                  <section>
+                   <h1>Introduction</h1>
+                   <p>This is the introduction section of the document.</p>
+                  </section>
+                  <section>
+                   <h1>Main Content</h1>
+                   <p>This is the main content section of the document.</p>
+                  </section>
+                </div>				
+              </body>
+                
+     3. Iframe Tag:
+            - The iframe tag is used to embed a HTML document with the current HTML document.
+            - It creates an inline frame that creates webpages.
+            Ex: p35.html
+               -----------
+                 <body>
+                  <iframe src="logo.jpeg" height="200" width="200">Image</iframe>
+                  <iframe src="video.mp4" height="300" width="300">video</iframe>
+                  <iframe src="https://www.google.com"></iframe>
+                 </body>
+                 
+     4. Header Tag:
+            - It represents introduction content in the beginning of the section, especially used for titles, navigation links.
+            Ex: p36.html
+               ----------
+                  <body>
+                  <header>
+                    In Header Tag
+                    <h6>H1 Tag</h6>
+                    <p>Paragraph Tag</p>
+                  </header>
+                  </body>
+                            
+     5. Footer Tag: 
+            - It represents the summary content of document, contains metadata, copyright info.
+            Ex: p37.html
+               -----------
+                  <body>
+                   <header>
+                     <p>In header file</p>
+                   </header>
+                   content
+                   <footer>
+                     <p>In footer tag</p>
+                   </footer>
+                  </body>
+                  
+     NOTE: Any 3 more tags which you like
+       1. Article Tag
+       2. Main Tag
+       3. Aside Tag
+
+       1. Article Tag:
+            - It contains the self-contained content that is independent and reusable.
+            Ex: p38.html
+               ----------
+                <body>
+                 <article>FSAD</article>
+                 <p>Welcome to Full Stack Application Development</p>
+                </body>
+
+       2. Main Tag:
+            - It contains the most significant information of the web-page.
+            - It is unique, doesn't contain repeated info.
+            Ex: p39.html
+               ----------
+                 <body>
+                   <main>
+                     This text belongs to main section
+                   </main>
+                 </body>
+       3. Aside Tag:
+            - It contains the information that is related to the main content.
+            - It is used to provide the additional info, used for sidebars.
+            Ex: p40.html
+              ------------
+                  <body>
+                    <h3>Heading</h3>
+                    <aside>Sub-heading</aside>
+                    <p>----------------</p>
+                  </body>
+
+
+
+  NOTE:  Form Attributes
+------------------------------
+         a. action: get action for login button through acces the login.html file to p41.html from bellow given ex
+         b. method: not to get our pass and uname details on url or link on above google serach bar for that "post" is used
+        
+   a.action
+       ex: p41.html
+      --------------
+        <form action="login.html" method="POST">
+Username:<input type="text" name="un"/><br>
+password:<input type ="password" name="pwd"></br>
+<input type="submit" value="login">
+<input type ="reset" value="clear">
+        </form>
+
+login.html
+-----------
+<b>Login succesful</b>     
+
+
+
+Link Files to HTML
+------------------
+ - The way different category of files linked to HTML are
+   1.specific to head section
+   2.specific to body section 
+   
+
+1.specific to head section
+--------------------------
+   a. Linking css files to html files(.css)
+     
+
+ex:p46.html
+------------
+<head>
+<link rel "stylesheet" type= "text/css" href ="sample1.css">
+
+</head>
+<body>
+<h1> good bye</h1>
+</body>
+
+
+sample1.css
+--------------
+h1{text-align:center}
+body{background:pink}
+
+
+
+b.Linked  java files to html files
+---------------------------------
+<head>
+<script src="sample.js"></script>
+</head>
+
+<body>
+
+</body>
+
+sample .js
+----------
+document.write(" welcome")
+
+
+
+c.linking /Adding Website Icon
+
+   p48.html
+-------------
+  <head>
+
+     <link rel="icon" type="image/png" href="C:\Users\sanja\OneDrive\Pictures\Screenshots\Screenshot 2025-01-07 152444.png/>
+  </head>
+
+<body>
+
+</body>
+
+
+
+ 2. Specific to body section:
+         a. anchor tag (download)
+              Ex: p49.html
+                 -----------
+                    <head>
+                    </head>
+                    <body>
+                       <a href="/C:\Users\sanja\OneDrive\Desktop.pdf" download> Statement download</a>
+                    </body>
+
+
+
+
+ b. anchor tag(send email)
+               Ex: p50.html
+                  ----------
+                    <head>
+                    </head>
+                    <body>
+                       <a href="mailto:2300031997@kluniversity.in"> Send Email </a>
+                    </body>
+ 
+         c. image/audio/video
+                - covered in prev lecture.
+
+
+
+
+   -----------------------------------------------HTML END--------------------------------------------------
+
+
+
+
+  CSS   
+-----------
+
+introduction
+---------------
+ - CSS stands for Cascading Style Sheet
+ - It is a style sheet which is used to describe a presentation of HTML document
+ - CSS is used to make my web pages more stylish and attractive
+
+Types of CSS
+---------------
+ - CSS can be added into HTML to make web pages more attractive in 3 ways
+    a. Inline CSS
+    b. Internal CSS
+    c. External CSS  
+     
+
+a.Inline CSS
+      -Inline CSS can be implemented using style attribute to a tag
+
+
+  SYNTAX:
+      <tagname style="property:value">
+      </tagname>
+
+ ex:p43.html
+      
+<h1 style ="text-align:center;color:pink"> welcome to css</h1>
+
+b.Internal CSS
+------------------
+ - Internal CSS can be implemented using style tag
+-style tag must be defined only in head section
+s
+syn:<style>
+     tagname{property:value}
+    </style>
+
+ex:p44.html
+
+<html>
+<head>
+<title>Internal CSS</title>
+<style>
+body{background:pink}
+h1{color:black}
+</style>
+
+</head>
+
+<body><h1>welcome to fsid </h1></body>
+</html>
+
+3.External CSS
+--------------
+ - This is implemented using external CSS file ( link tag )
+
+ex:p45.html
+
+<html>
+        <head>
+                  <link rel="stylesheet" href="sample.css">
+       </head>
+
+        <body>
+             <h1> good mrng</h1>
+       </body>
+</html>
+
+
+sample.css
+---------
+
+body{background-color:greeen}
+h1{text-align:center}
+
+BOX OBJECT  MODEL
+----------------
+ -it defines the structure of the element on a web browser
+ - Box Object model consists of 4 main components
+  1.content
+  2.padding
+  3.boarder
+  4.margin
+
+a.content
+
+       - it refers to the actual content of an element which we want  to display the output
+         - it have height and width
+
+b.padding
+       - the space between content and boarder is called padding
+c.boarder
+       - a boarder surrounds the padding and content ,if padding space is there
+        -if no padding the it only surrounds the content
+
+d.margin
+     -the outer most space  around the element separating other elements 
+
+refer to diagram
+
+example      sample.css
+-------      ----------
+.box{
+height: 100px;
+width:300px;
+padding:5px;
+border:5px;
+margin:5px;
+}
+<body>
+<h1 class="box">hello</h1>
+</body>
+
+
+
+
+Box obect model calculation for the above example:
+     
+       sum of the following 
+                   -content(height or width)
+                   -padding(left padding+ right padding + top padding + bottom padding)
+                   -border(left border+right border+top borader+bottom padding)
+                   -margin(left margin+ right margin + top margin + bottom margin)
+
+   ex:for instance
+           width - 300px
+           padding-5px
+           boarder-5px
+
+
+
+ note:-(here we consider only width so only 2 paddings  we will calculate either width or height .
+                                          both cant take at a time  )
+=total width of box becomes:
+--------------------------------
+
+     =width+(2*padding)+(2*boarder)   
+      = 300px+20px+20px
+     =340px
+
+Total height of the box becomes:
+---------------------
+          = height+(2*padding)+(2*border)
+          = 100+10+10
+          = 120
+ Note: Changing box model with box-sizing:
+             Ex: height - 100px
+                 width - 300px
+                 padding - 5px
+                 border - 5pxs
+                 box-sizing : box-border
+                 
+             Total width of the box becomes : actual width
+                                            = 300px
+             Total height of the box becomes : actual width
+                                            = 100px
+  
+
+
+NOTE: Assignment 
+      1.Execute all HTML &CSS programs through VScode
+      2.Refer HTML &CSS in w3 schools and practice it
+
+ -----------------------------------------CSS END-------------------------------------------------------------------------------
+
+
+
+JavaScript
+----------
+     Introduction
+   --------------------
+
+   -JavaScript(js) is used to create dynamic web application
+   -Javscript  is a object oriented scripting languages
+   - js is platform independent
+   - the extension of javascript files is  (.js)
+   
+  -Application of javascript:
+        1.client server validation
+        2.Dynamic drop down menu
+        3.Displaying date and time
+        4.Displaying clock etc
+
+  - js syntax:
+--------------
+     <script>
+         js statements
+     </script>
+
+- js placement
+   -the js code can be placed in several ways.
+      1.head section(recommended)
+      2.body section
+      3.both head and body
+      4.external js file
+
+
+-js Attributes
+   -the mandatory attributes of js are
+     a.language
+     b.type
+     
+a.language:
+    - this attribute specifies what type of language is used
+b.type
+    - this specifies with a standard value either text or js
+
+   
+   js example:
+------------------
+          ex:p51.html
+
+    <html>
+
+    <head>
+<title> First js program</title>
+<link rel="icon " href ="/C:\Users\sanja\OneDrive\Pictures\Screenshots.png "type ="images/png"/>
+    </head>
+
+   <script lang="javascript" type="text/javascript">
+         document.write("welcome to js");
+
+     </script>
+
+    <body>
+   </body>      
+ 
+   </html> 
+   
+
+   Variables
+------------------
+
+    - variable is an entity in a program which holds single value and it can be reffered by its name
+    - its value can changed at any point of time during the execution
+
+    - keyword: let (var->outdated)
+
+    -identifier:
+        - it refers to  name a variable ,array and function
+        - identifier rules are the one which we need to follow to name var,array,and function
+   
+     Rules:
+   ----------
+
+    1.it consists of Alphabets(A-Z or a-z),digits(0-9), _, $.
+    2.it should not start with digit 
+    3.keywords MUST not be a identifier name 
+    4.no spaces are allowed
+
+    note :a and A will be treated differently
+ ex: valid identifier name ->a,A,total,sum,result,$34
+     not valid             ->9ab,for,sum 2,
+
+
+Declaration of Var:
+--------------------
+          syn:let vn;
+         
+    Ex: let a;
+
+Intialization of variable:
+---------------------------
+ syn:let vn = value;
+  Ex: let a=5;
+
+Ex:p52.html
+
+   <head>
+      <script>
+            let a=5;
+            document.write(a);
+      </script>
+   </head>
+
+
+
+ex:p53.html
+ 
+
+   <head>
+      <script>
+            let a=5, b=10;
+            document.write(a*b);
+      </script>
+   </head>
+
+
+Types of variables:
+--------------------
+     - Variables are classified into 2 types.they are
+       a.local variable
+       b.global variable
+ 
+
+a.local variable
+  -variable which is declared inside the block and valid only within the block is known as local variable
+
+
+  ex: p54.html
+           <script>
+      function a(){
+      let x=5
+     document .write(x);
+      } 
+      a();
+
+   </script>
+
+
+b.global variable
+   -  -variable which is declared outside the block and valid throughout the program is known as global variable
+
+
+ex: p55.html
+
+   <script>
+    let x =10;
+      function a(){
+                document .write(x);<br>
+         }
+    document.write (x);
+      a();
+
+   </script>
+
+
+
+ex: p56.html
+
+    <script>
+let y=10;
+
+function a(){
+window.x=5;   - window helps to acces this local varible in any where
+document.write(x);
+
+}
+function b(){
+document.write(x);
+document.write(y);
+
+}
+a();
+b();
+
+   </script>
+
+NOTE: Variable can also be declared as const(keyword) where the value is fixed through out the program
+                EX:--let a=5;
+                    a=10;      - variable updates
+                    document.write(a);
+
+                   -- const a=5; --no change
+                    a=10;(error)
+                    document.write(a);
+
+NOTE2:
+       you need to define variables with keyword var,if your browser is older version
+
+
+
+Datatypes:
+-----------
+  -java script provides different types of data types to hold diff types of values
+  -Datatypes are classified into 2 types
+     1.primitive data type
+     2.NOn-primitive data type
+
+1.primitive data type:
+-----------------------
+     a.number
+     b.boolean
+     c.string
+     d.undefined
+
+     e.null
+
+    ex:58.html
+------------------
+    
+ <script>
+      function a(){
+ let x=5                 // A simple integer number//
+ document .write(x);
+
+let active=true;              // A boolean value (true or false)
+     document.write(active);
+
+let name="sanjana";              // A string value enclosed in quotes
+     document.write(name);
+
+let y;                // A variable that has been declared but not initialized
+document.write(y);   // Output will be 'undefined'
+
+let value=null;       // A null value explicitly assigned
+document.write(value);
+      } 
+      a();
+
+   </script>
+
+
+
+
+2.non-primitive datatype
+----------------------
+     a.object
+     b.array
+     c.regular expression
+  
+c.regular Expressions
+
+ex:p59.html
+------------
+
+<script>
+let re = /hello/i;       - (i is the case sensitive which doesnot care small or capital)
+let string ="Hello world";
+
+if(re.test(string))
+{
+console.log("match found");
+}
+else{
+console.log("not found");
+}
+</script>
+
+
+
+Operators:
+----------
+  - Operator is a symbol which performs specific operation between operands
+     Ex: a+b
+           +   -> operator / symbol
+           a,b -> operands
+
+ - In general, operators are classified into 3 categories
+    a. unary operator
+    b. binary operator
+    c. ternary operator
+   
+  a. Unary operator:
+       - Where the operation performs only one operand
+         Ex: ++a
+             a--
+
+  b. Binary Operator:
+      - Where the operation performs on two operands.
+        Ex: a+b , a-b , a*b , a/b , a%b , a&b
+
+  c. Ternary operator:lo
+      - Where the operation performs on three or more operands
+        Ex: (a+b)*c
+   
+ - In javascript operators are classified into 8 types
+     1. Arithmetic operators
+     2. Relational operators
+     3. Logical operators
+     4. Bitwise operators
+     5. Assignment operators
+     6. Special operators
+     7. New operator
+     8. typeof operator
+
+   1. Arithmetic Operator:
+         +, -, *, /, %
+
+        Ex: p60.html
+           ----------
+              <script>
+              let a=10,b=5;
+              document.write("add",a+b);
+              document.write("sub",a-b);
+              document.write("mul",a*b);
+              document.write("div",a/b);
+              document.write("mod",a%b);
+              </script>
+             
+   2. Relational operators:
+          <, <= , > , >= , == , !=
+
+         Ex: p61.html
+            ----------
+              <script>
+                let a=2;
+                if(a<2){
+                 document.write("a is less than 2");
+                }
+                else if(a>2){
+                 document.write("a is less than 2");
+                }
+                else if(a<=1){
+                 document.write("a is less than or equal to 1");
+                }
+                else if(a>=1){
+                  document.write("a is greater than or equal to 1");
+                }
+                else if(a!=2){
+                  document.write("a is not equal to 2");
+                }
+                else{
+                  document.write("All conditions fail");
+                }
+              </script>
+
+   3. Logical operators:
+          && , || , !
+   
+         Ex: p62.html
+            -----------
+               <script>
+                 let x=1,y=2;
+                 if(x<1 && y>2){
+                  document.write("less than 1 and greater than 2");
+                 }
+                 else if(x<1 || y>2){
+                  document.write("less tham 1 or greater than 2");
+                 }
+                 else if(!(x<1&&y>2)){
+                   document.write("the number lie btw 1 and 2");
+                 }
+                 else{
+                   document.write("All cases are false");  
+                 }
+                </script>
+   4. Bitwise operators:
+          & , | , ~ , ^ , << , >>
+   
+          Ex: p63.html
+             ----------
+               <script>
+                 let a=5,b=10;
+                 document.write(a&b);
+                 document.write(a|b);
+                 document.write(~a);
+                 document.write(a^b);
+                 document.write(a>>b);
+                 document.write(a<<b);
+               </script>
+
+   5. Assignment operator
+          = 
+        
+          Ex: p64.html
+             ----------
+                 <script>
+                  let a=5,b;
+                  b=a;
+                  document.write(b);
+                 </script>
+               
+   6. Special operators:
+         a. conditional operator --> ? , :
+         b. comma operator --> ,
+
+         Ex: p65.html
+            ----------
+                <script>
+                  let P = 50;
+                  let x = (P > 35) ? "True" : "False";
+                  document.write(x);
+                </script>
+
+  7. New operator:
+       - The purpose of this operator is to create a new instance of a object
+       - operator name -> new
+          
+          Ex: p66.html
+             ----------
+             <script>
+               function person(name,age){
+                 this.name=name;
+                 this.age=age;
+               }
+               const p = new person("ABC",25);
+               document.write(p.name);
+             </script>
+
+
+  8> Typeof operator:
+       - The purpose of this operator is to know what type of value variable is holding
+       - operator name -> typeof
+  
+         Ex: p67.html
+            ----------
+              let a=10
+              document.write(typeof(a));
+
+
+
+
+Control Structures
+-------------------
+
+The purpuos of this is to alter the flow of execution of a program
+-CS statements are classified into two categories
+
+  1. Decision making statements 
+  2. Loops
+
+
+   1.Decision making statements : 
+       
+         -Statements will be executed based on decision(condition)
+
+         -Decision making statements are classified in 5 types
+            a.if
+            b.if else
+            c.nested if
+            d.else if
+            c.switch
+
+
+
+   a.if
+   ------
+       Syntax:
+
+               if(condition){
+                      ----
+                       ----
+                 }
+
+
+   EX:p68.html
+    -----------
+   
+       <script>
+       let a=10;
+       if(a<20)
+        {
+            document.write("a value is less than 20")
+        }
+       </script>
+
+
+   b.if else
+   ---------
+    Syntax:   if(condition){
+                      ----
+                       ----
+                 }
+
+               else{
+                      ----
+                 }
+
+
+   ex:p69.html
+   --------------
+   <script>
+     let a=10;
+      if (a<5)
+       document.write("a value is less than 5");
+       else
+      {
+      document.write("a value greater than 5");
+      }
+   </script>
+
+
+
+     c.nested if
+    -------------
+         syntax:
+                   if(condition){
+                      if(condition){
+                        ------
+                        -------
+                         }
+                     }
+
+
+         ex:p70.html
+        -----------
+                   <script>
+                     let a=10;
+                      if(a<20){
+                        if(a<=10){
+                         document.write("a value is less than or equal to 10");
+                           }
+                        } 
+                   </script>
+
+
+
+
+     d.else if:
+      --------
+
+            syntax:  if(condition){
+                      ----
+                       ----
+                 }
+
+               elseif(condition){
+                      ----
+                 }
+
+                elseif(condition){
+                      ----
+                 }
+                   
+                  | |
+                  | |
+
+                else{
+                   -----
+                 }              
+                 
+
+          example:p71.html
+           ---------------
+
+                <script>
+                 let a=10;
+                   if(a<10){
+                     document.write("a is less than 10");
+                     
+                      }
+                   else if(a<2){
+                   document.write("a is less than 2");
+                    }
+                   else if(a==10){
+                     document.write ("a is equal to 10");
+                       }
+                   else{
+                    document.write("not found");
+                    }
+                </script>
+
+
+
+       e.switch:
+       --------
+            syn:
+                switch(vn){
+                 case1:-----
+                        break;
+                 case2:------
+                        break;
+                       | |
+                       | |
+                 
+                 default:
+                        -----
+
+                 }
+
+        example:p72.html
+                --------
+          <script>
+           let a=3;
+             switch(a){
+               case1:document.write("a is equal to 1");
+                     break;
+               case2:document.write("a is equal to 2");
+                     break;
+               case3:document.write("a is equal to 3");
+                     break;
+               default:document.write("not defined");
+          </script>
+
+   
+
+2. Loops
+      -------
+        - Statements will be executed for multiple number of times based on the condition
+        - Loops are classified into 3 types
+            a. for
+            b. while
+            c. dowhile
+          
+         a. for
+           -----
+               Syntax:
+                  for(initialization; testcondition; updateexpression){
+                    ---------
+                    ---------
+                  }
+               
+               Ex:p73.html
+                 ----------
+                  <script>
+                      let i;
+                      for(i=1;i<=10;i++){
+                         document.write(i);
+                      }
+                  </script>
+     
+        b. While
+          -------
+                Syntax: initialization
+                        while(condition){
+                          -------------
+                           ------------
+                        updateexpression;
+                       }
+              
+               Ex: p74.html
+                  -----------
+                    <script>
+                        let i=1;
+                        while(i<=10){
+                         document.write(i);
+                         i++;
+                        }
+                    </script>
+
+       c. dowhile
+          --------
+                Syntax: initialization
+                        do{
+                         -------
+                         -------
+                        updateexpression
+                        }while(condition);
+
+                Ex: p75.html
+                   ---------
+                     <script>
+                       let i=1;
+                       do{
+                         document.write(i);
+                         i++
+                       }while(i<=10)
+                     </script>
+
+           NOTE: 
+                 1.goto
+                  Syntax: goto labelname 
+                  Ex: p76.html
+                     ----------
+
+                 2. break
+                    syntax: break;
+                    Ex: p77.html
+                       ----------
+ 
+                 3. continue
+                    syntax: continue
+                    Ex: p78.html
+                       ----------           
+             
+ 
+   Functions
+   ----------
+ 
+-fuction s defied as group of statements or set of or block of statements which performs specific task
+
+syn:
+      function fname(arguments){
+       --------
+       --------
+      }
+
+
+ex:  <script>
+     function a(){
+      document.write("welcome")
+
+     }
+     a();
+     </script>
+
+
+Advantages of function
+----------------------
+ 1.code Reusability
+ 2.less code
+
+
+Types of functions
+-------------------
+The different types of functions
+
+
+ 1.function with no argument
+
+    syn:  function fname(){
+          ---------------
+          ---------------
+         }
+  ex:p79.html
+--------------
+        <script>
+         function a(){
+          document.write("function with no args")
+           }
+        </script>      
+     <body>
+              <form>
+            <input type="button" value="Click Here" onclick="a()">
+               </form>
+     </body>
+
+
+
+   2. Function with arguments
+           Syn:
+                function function_name(args){
+                  ----------
+                  ----------
+                }
+          
+           Ex: p80.html
+              ----------
+                 <script>
+                    function square(n){
+                      document.write(n*n);
+                    }
+                 </script>
+                 <body>
+               <form>
+                <input type="button" value="Click Here" onclick="square(5)">
+               </form>
+              </body>
+
+3.function with return type
+
+  syn:
+      function fname(args){
+            -------
+          return;
+       }
+
+ex p81.html
+----------
+
+
+     <script>
+       function cube(n){
+        return n*n*n;
+       }
+      </script>
+
+    
+     <body>
+              <form>
+            <input type="button" value="Click Here"onclick="document.write(cube(5))">
+               </form>
+     </body>
+
+
+
+4.new Function
+  syn:
+      new Function(["a1","a2",...."an"],"fn-body")
+
+ ex p82.html
+----------
+         <script>
+            let mul = new Function ("n1" ,"n2","return n1*n2")
+            document.write(mul(3,5));
+        </script>
+
+
+JS Objects
+------------- 
+  - Objects is an entity which deals with properties/data members and methods/member functions of a class
+         OR
+    Object is an instance of a class
+
+  - In javascript, object is template based. So, no need to create any class
+  - The different JS Objects are 
+      1. Object
+      2. Array
+      3. String
+      4. Date
+      5. Math 
+      6. Set
+      7. Map
+
+     1. Object
+        - Object is an entity that deals with properties and methods of a class
+            or
+          Object is an instance of a class
+        - Object can be created in 3 ways
+           a. Object Literal
+           b. Creating instance of a class
+           c. Object constructor
+        
+         a. Object Literal:
+              Syn: 
+                    objname = {property:value, property:value}
+
+              Ex: p83.html
+                -------------
+                   <script>
+                       let std={id:101,name:"ABC",tfee:145000}
+                      document.write(std.id +" "+ std.name)
+                   </script>
+
+        b. Creating instance of a class
+              Syn: 
+                  let objname = new ob 
+              
+               Ex: p84.html
+                 ------------
+                     <script>
+                        let std=new Object();
+                        std.id=102;
+                        std.name="DEF";
+                        std.tfee="1550000"
+                        document.write(std.id+" "+std.name);
+                     </script>
+
+        c. Object Constructor
+              Syn:
+                   function fname(arg1,arg2){
+                      this.arg1=arg1;
+                      this.arg2=arg2;
+                   }
+
+              Ex: p85.html
+                -----------
+                   <script>
+                     function student(id,name,tfee){
+                       this.id=id;
+                       this.name=name;
+                       this.tfee=tfee;
+                     }
+                     std = new student(103,"GHI",165000);
+                     document.write(std.id+" "+std.name+ " "+std.tfee);
+                   </script>
+
+   2. Array  
+       - Array is a collection of similar data type items.
+       - Array can be created in three ways
+          a. Array Literal
+          b. Creating an instance of array objects
+          c. Using array constructor
+      
+      a. Array Literal
+           Syn: 
+                let arrayname = {"ABC,DEF,GHI"}
+               
+           Ex: p86.html
+              ----------
+                 <script>
+                    let fruit = ["Apple","grapes","mango"]
+                    for(let i=0;i<fruit.length;i++)
+                    {
+                       document.write(fruit[i]);
+                    }
+                 </script>
+
+      b. Creating an instance of array objects
+           Syn:
+                let arrayname=new Array();
+           Ex: p87.html
+              ----------
+                 <script>
+                   let fruits=new Array();
+                   fruits[0]="apple";
+                   fruits[1]="grapes";
+                   fruits[2]="mango";
+                   for(let i=0;i<fruits.length;i++)
+                    {
+                       document.write(fruits[i]);
+                    }
+                 </script>
+      
+       c. Array Constructor
+            Syn: 
+                 let arrayname= new Array(value1,value2,...)
+            Ex: p88.html
+               -----------
+                 <script>
+                    let fruits=new Array("orange","banana","pear")
+                    for(let i=0;i<fruits.length;i++)
+                    {
+                       document.write(fruits[i]);
+                    }
+                 </script>
+
+   3. String
+        - String is a collection of characters
+        - String can be created in two ways
+            a. String Literal
+            b. Creating an instance of string object
+  
+       a. String Literal
+             Syn:
+                 let strname = "string";
+             Ex: p89.html
+                ----------
+                  <script>
+                     let str = "FSD"
+                     document.write(str);
+                  </script>
+
+       b. Creating an instance of string object
+             Syn:
+                 let stringname = new String(value)
+             Ex: p90.html
+               ------------
+                  <script>
+                     let str = new String("ABC");
+                     document.write(str);
+                  </script>
+
+   4. Date
+       - This object is used to get the day, month and year of a calendar
+       - methods: 
+          day   - getDate()
+          month - getMonth()+1
+          year  - getFullYear()
+
+         Syn:
+              let vn = new Date();
+
+         Ex: p91.html
+            ----------
+               <script>
+                  let d = new Date();
+                  let day = d.getDate();
+                  let month = d.getMonth()+1;
+                  let year = d.getFullYear();
+                  document.write(day + " "+month+" "+year);
+               </script>
+
+ 
+
+note:Math,Set,Map
+
+a. math
+---------
+
+
+-math objects enables to use the mathematical operation in js
+
+
+ex:p92.html
+----------
+<script>
+let a=5,b=2;
+document.write(Math.pow(a,b)+" ");
+document.write(Math.min(2,3,5,6,1)+" ");
+</script>
+
+
+b.Set
+------
+
+-set is a collection of unique values and it can be created as two ways
+
+a.passing an array new set
+
+ ex: let k = new Set([1,2,3]);
+
+b.add values to empty set using add() 
+ ex: let k=new Set();
+      k.add(1);
+      k.add(2);
+
+
+-in this to list the elements we use for loop  and we can get size by size  and we can find whether it is true or false by has method
+ 
+   ex:93.html
+   ---------
+                       <script>
+                      let k = new Set(["a","b","c"]);
+                      let word = " ";
+                      for (let x of k)            --- for loop to get display values
+                      {
+                       word = word + x;
+                      }
+                      document.write(word);    
+                      document.write(k.size);      -- to get size 
+
+                      document.write(k.has("d"));  -- to know whether it has d element in set either true or false
+                     </script>
+
+
+
+          c. Map
+              - Map holds the key-value pairs where key can be of any datatype
+              - It has the original insertion order
+              - You can create a JavaScript Map by:
+                   a. Passing an Array to new Map()
+                        Ex: let course = new Map([[1,"FSAD"],[2,"DAA"],[3,"AOOP"],[4,"DS"]]);
+                       
+                   b. Create a Map and use Map.set()
+                        Ex: let branch = new Map();
+
+                            branch.set(1,"cse");
+                            branch.set(2,"ece");
+                            branch.set(3,"ai");
+                            branch.set(4,"mc");
+                                          
+        - It has methods like get(), set(),size,delete(),clear(),has();
+
+                    Ex: 94.html
+                       ---------
+                         <script>
+                           let branch = new Map();
+                            branch.set(1,"cse");
+                            branch.set(2,"ece");
+                            branch.set(3,"ai");
+                            branch.set(4,"mc");
+                        
+                          let clg = "";
+                           for( let x of branch)
+                          {
+                          clg= clg+x ;
+                         }
+                            document.write(branch.get(2)+" ");    - to get the value of key 2
+
+                            document.write(branch.size+" ");    - to get size
+                          
+                            document.write(branch.has(1));
+                            branch.delete(4);              - to delete single value
+                            document.write(clg);
+                            branch.clear();               - to clear all the data
+                            document.write(branch.size);
+                         </script>
+          
+
+
+                
+                             
+    Assignment -2
+-------------------------
+
+js strings
+----------
+
+
+
+ -Strings are for storing text
+ -Strings are written with quotes like  
+     -let x="hello"
+     -let x ='hello'
+         
+
+
+   =>let text = "We are the so-called "Vikings" from the north.";  -- this is wrong output gives upto called
+ 
+    =>instead we use different quotation to make difference
+
+      -let text = "We are the so-called 'Vikings' from the north."; 
+                 or
+      -let text = "We are the so-called \"Vikings\" from the north."; - backslash
+            
+
+- to get multiple lines in string  we need to use ``
+
+ ex: let text =
+               `The quick
+                 brown fox
+                 jumps over
+                the lazy dog`;
+  
+
+-strings can be written in
+
+  -  let x = "John";   --  it is in string
+     let y = new String("John"); -it is in object  type 
+
+-string methods ()
+              
+              String.length - length of string.
+              charAt() - The charAt() method is used to find the character in that particular index value
+              charCodeAt() -  Unicode of the character of that index value.
+              subsring(start,end) - It also gives the string between the specified index values
+              toUpperCase() - It converts all character of a string to upperca    
+              concat() - It is used to combine two strings
+              replace() - It is used to replace a string in place of another string, it requires ne string that contains the modified content
+              repaceAll() - It is used to replace all the elements in the string.
+
+
+
+   Ex: p95.html
+              ----------
+               <script>
+                 let str = "raja and rani are frnd"
+                 document.write(str.length);
+                 document.write(str.charCodeAt(0));
+                 document.write(str.charAt(0));
+                 
+                 let partition1 = str.substring(7, 13);
+                  document.write(partition1);
+                
+                 let str2=str.toUpperCase();
+                 document.write(str2);
+                 
+                 let newstring=" course";
+                 let str5=str.concat(newstring);
+                 document.write(str5);
+                 let obj=str.replace("raja","ragu");
+                 document.write(obj);
+                 str=str.replaceAll("raja","ragu");
+                 document.write(str);
+               </script>
+
+
+JS Arrays:
+ ------------
+      
+        - An array is a special variable, which can hold more than one value
+           Syn:
+                let cars = ["tata", "Volvo", "BMW"];
+
+        - By using the indexes we can access the items of the array strt with 0;
+      
+        - Ex:  let cars = ["tata", "Volvo", "BMW"];
+              let k = course[0]
+              document.write(k); -     output is tata 
+
+              
+        methods:
+       ----------
+        - length = size of the array.
+        -delte  = Using delete() leaves undefined holes in the array.
+        - push() = push() method is used to add element to the array.
+        - toString() = The toString() method converts the array of elements to string.
+        -concat()=merging two strings
+        - pop() -> pop() method is used to remove element from the array.
+         
+ 
+
+        Ex: p96.html
+           ----------
+             <script>
+                let br = ["cse","ece","cd","mc"];
+                document.write(br[2]);
+                 br.push("art");
+                    document.write(br);
+                document.write(br.length);
+                let cs =["pd"];
+                 let total = br.concat(cs);
+                 document.write(total);
+                br.pop(br[5]);
+                document.write(br);
+              </script>
+
+
+
+
+Browser Object Model
+---------------------
+ - it is used to interact with browser
+ -the different browser object models are
+   a.window
+   b.history
+   c.navigater
+   d.screen
+   e.location
+
+
+a.Window
+
+  -it refers to browser window
+  -The different methods of window object are 
+     1.alert()
+     2.conform()
+     3.prompt()
+     4.open()
+     5.close()
+
+
+1.alert()
+
+  Ex:92c.html
+-----------------
+
+<script>
+    window.alert("are u sure to submit");
+<script>
+
+
+2.confirm()
+ 
+Ex:93c.html
+---------
+       <script>
+         window.confirm("are you sure to sub");
+      </script>
+
+
+3.prompt()
+
+    ex:94c.html
+   -------------
+      
+  <script>
+      window.prompt("enter input");
+  </script>
+
+4.open()
+ 
+ex:p95c.html
+------------
+<script>
+window.open("https://www.kluniversity.in");
+</script>
+
+5.close()
+
+ ex:p96c.html
+-------------
+ <script>
+       window.close();
+ </script>
+
+
+
+Ex:p97.html
+<html>
+<head>
+<script>
+function a(){
+window.confirm("are u sure");
+</script>
+</head>
+
+<body>
+<form>
+<input type ="text" name="un" placeholder="username"><br>
+<input type="password" name="pn" placeholder ="password"><br>
+<input type="button" value="login" onclick="a()">
+</form>
+</body>
+</html>
+
+
+b.History
+  -It refers to the urls vsited by user
+  -history object  is  a part of window object,so it can be accessed as (history)or(window .history)
+     the different methods of history objects are
+       1.forward()
+       2.back()
+       3.go()
+
+
+ex:p98.html
+------------
+
+refer to w3 schools
+
+note:to count the number of urls visited by user
+     property -> length 
+                -written as (history.length)
+                               or
+                              (window.history.length)
+                       
+
+
+c.navigater
+--------------
+ 
+      - it refers to the application  details getting accessed by browser 
+      -navigater object is the part of window object,so it can be accesses as navigator (or) window.navigator
+      -the different methods of navigator objects are
+
+            1.javaEnabled()
+                 -to check whether java is enable or not
+
+
+note:nto get the details of browser
+  property ->appName
+             appVersion
+             appCodeName
+
+         Ex:p99.html
+         ------------
+        refer to w3schools
+
+
+d.screen
+---------
+ -it refers to the details of the screen
+ - screen object is part of window object ,so it can be accessed as screen (or) window.screen
+ - No methods
+ 
+
+note: to get the details of the screen
+      property ->width
+                height
+                availWidth
+                availHeight
+
+
+
+ex:p100.html
+------------
+ refer to w3 schools
+
+
+e.location
+----------
+   -It refers to current url address accessed by user
+   -location is the part of window object,so  it can be accessed as
+               location. (or) window.location.
+
+   - the methods of location object are 
+     a.assign()
+        -it assigns  url address 
+    note: to get the details of urls visited by the user
+
+         property-> href
+                    hostname
+                    pathname
+
+p101.html
+-----------
+ refer to w3 schools
+
+
+
+
+Document object Model
+-----------------------
+ -it refers to the whole html document
+ - when html code is loaded into browser then it refers to html document
+ -document object is also a part of window object,so it can be accessed as    document (or) window.document    
+
+- the different methods of document object are
+   a.write()
+   b.writeln()
+   c.getElementById()
+   d.getElementsByName()
+   e.getElementsByTagName()
+   
+
+
+ a.write()
+   
+   ex:p102.html
+----------------
+     
+          <script>
+               document.write("example of DOM");
+          </script>
+         
+b.writeln()
+
+
+    ex:p103.html
+------------------
+     <script>
+   document.writeln("hi <br>");
+   document.writeln("good");
+</script>
+
+
+c.getElementById()
+
+               ex:p104.html
+               ------------
+
+      <head>
+       <script>
+         function square()
+         {
+            let res= document.getElementById("name").value;
+             window.alert(res*res);
+          }
+        </script>
+        </head>
+          <body>
+           squre: <input type="text" name ="nm" id="name">
+          <input type="button" value="click here" onclick="square()">
+        </body>
+
+
+
+ d.getElementsByName()
+
+          ex:p105.html
+               ------------
+
+    <head>
+       <script>
+         function count()
+         {
+            let res = document.getElementsByName("gender");
+           window.alert(res.length);
+                      }
+        </script>
+        </head>
+          <body>
+            Gender:
+            <input type ="radio" name="gender" value="male">male  
+             <input type ="radio" name="gender" value="female">female 
+            <input type ="button"  value="click here" onclick="count()">                        
+        </body>
+
+
+  e.getElementsByTagName()
+ 
+
+
+   ex:p106.html
+  ------------
+      <head>
+       <script>
+         function count()
+         {
+            let res = document.getElementsByTagName("p");
+           window.alert(res.length);
+                      }
+        </script>
+        </head>
+          <body>
+            <p>hi</p>
+            <p>good mrg</p>   
+             <p>good bye</p> 
+           <input type ="button"  value="click here" onclick="count()">  
+        </body>
+
+
+
+NOTE:
+   a.innerHTML
+   b.innerText
+
+
+a .innerHTML
+--------------
+ ex:p107.html
+<head>
+<script>
+function a(){
+let data ="Name: <input type ='text' name='nm'>";
+document.getElementById("info").innerHTML=data;
+}
+</script>
+</head>
+
+<body>
+    <input type = "button" value="clickhere" onclick="a()">
+<div id="info"></div>
+</body>
+
+
+
+
+b.innerText
+  Ex:p108.html
+---------------
+<head>
+<script>
+    function a(){
+     let data = "kl uni";
+document.getElementById("info").innerText=data;
+ }
+</script>
+<head>
+<body>
+<input type = "button" value="clickhere" onclick="a()">
+<div id="info"></div>
+</body>
+
+
+
+
+
+
+
+
+Form Validations
+------------------
+-Form is used to collect data from user
+-purpose of form validation:
+          to validate the data provided by user
+
+- the different form validations are
+
+  a.name
+  b.password
+  c.mobile number
+  d.email
+  e.date
+
+assignment -3: practice c,d,e on your own
+
+
+
+a.name
+  it validates text feild
+
+   ex:p109.html
+  -------------
+
+<head>
+<script>
+function validation()
+{
+let res= document.myname.nm.value;
+if(res==""){
+window.alert("name should not empty");
+}
+else{
+window.alert(res);
+}
+}
+</script>
+</head>
+<body>
+<form name="myname" onsubmit="validation()">
+  Name: <input type = "text" name ="nm"><br>
+ <input type ="submit" value=" clik">
+</form>
+</body>
+
+
+b.password
+
+ ex:110.html
+--------------
+<head>
+<script>
+function validation()
+{
+let res= document.myname.pwd.value;
+if(res.length<5){
+window.alert("should not less than 5 digits");
+}
+else{
+window.alert("validation successfull");
+}
+}
+</script>
+</head>
+<body>
+<form name="myname" onsubmit="validation()">
+  Name: <input type = "password" name ="pwd"><br>
+ <input type ="submit" value=" click">
+</form>
+</body>
+
+c.mobile number
+
+ex p111.html
+--------
+ <head>
+     <script>
+          function validation()
+          {
+            let res=document.myname.nm.value;
+             if(res=10)
+             { 
+             window.alert("should not less than 10 digits ");
+               
+             }
+          else
+             {
+             window.alert("validation sucess")
+             }
+           
+             }
+           </script>
+            </head>
+
+<body>
+<form  name="myname" onsubmit = "valdation()">
+mob num:<input type= text  name ="nm">
+<input type ="submit" value="click">
+</form> 
+</body>
+
+
+d.email
+--------
+
+ex:p112.html
+-------------
+
+
+<html>
+<head>
+<script>
+function validation() {
+    
+    let res = document.myname.em.value;
+    let gmail =  /^[a-zA-Z0-9._-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,6}$/;
+
+    if (res == "") {
+        window.alert("mail cannot be empty");
+        
+    } 
+    else if (gmail.test(res)) {
+        window.alert("email validation successfull");
+       
+    } 
+    else {
+        window.alert("not correct data");
+        
+    }
+}
+</script>
+</head>
+<body>
+<form name="myname" onsubmit=" validation();">
+    Email: <input type="text" name="em">
+    <input type="submit" value="Click Here">
+</form>
+</body>
+</html>
+
+e. date
+--------
+ ex: p113.html
+   ------------
+<html>
+ <head>
+   <script>
+     function verify() {
+       let res = document.myname.dob.value;
+       let date = /^\d{2}-\d{2}-\d{4}$/; 
+       if(date.test(res)) {
+         window.alert("Valid date");
+         document.write(res);
+       }
+       else{
+         window.alert("not valid");
+       }
+     }
+   </script>
+ </head>
+ <body>
+    <form name="myname" onsubmit="verify()">
+        Date: <input type="text" name="dob"><br>
+        <input type="submit" value="Click Here">
+    </form>
+ </body>
+</html>
+
+
+
+
+JavaScript ES6 (EMCA Script)
+-----------------------------
+ - Javascipt ES6 (2015) added new features that improved the language functionality, readability and efficiency.
+ - Some key features of js ES6 are
+    1. let and const
+    2. arrow functions
+    3. template literals
+    4. destructing assignment
+    5. default argument
+    6. spread and rest operator
+    7. enhanced object literal
+    8. class
+    9. modules(export & import) 
+    10. for of loop
+    11. map and set
+    12. symbol (datatype)
+
+1.let and const:
+        -let -to declare the variables with in block scope (as if {} block) cannot be accessed by outside of block
+
+        -const- it is to declaring constants
+
+     let name = "sanjana";// block scope
+     const num = 123467;// cannot be reassigned
+
+       ex:114.html
+    <script>
+      let a=2;
+      let b=3;
+      const c= a*b;
+      document.write(c);
+   </script>
+
+
+
+2. arrow function
+  
+- to write the function in shorter way by indicating with arrow
+  
+syn:
+     const functionName = (parameter1, parameter2) => body
+
+ex p114.html
+------------
+<script>
+  const add=(a,b)=>a+b;
+
+    console.log(add(2,3));
+</script>
+
+ // output =5 which gets on console
+
+
+
+
+3. Template Literals (String concat or interpolation)
+
+
+   - it allows embedding expressions inside  strings, which are already declared, by using(``);
+
+
+ex p114.html
+------------
+<script>
+let name = "sanju";
+let id =123;
+console.log(`hi,${name} ${id}`); // hi sanju 123
+
+</script>
+     
+
+4. Destructuring Assignment
+
+ -it  unpacking values from arrays or objects into separate variables.
+
+
+       // Array Destructuring
+       let [x, y] = [10, 20];
+
+      // Object Destructuring
+      let {name, age} = {name: "Bob", age: 30};
+
+
+ex p114.html
+----------
+
+
+ <script>
+ 
+ let [x,y,z]=[1,2,3];
+ console.log("array deconstruct");
+ console.log(x);
+ console.log(y);
+ console.log(x+z);
+
+ let { name, age, city }  = {name: 'John',age: 30,city: 'New York'};
+ console.log("object deconstruct");
+console.log(name); 
+console.log(age);  
+console.log(city);
+
+
+</script>
+
+
+
+5.Default parameters
+
+- it enables to set the default values in  fuction parameters
+
+Example:
+<script>
+function a( name="sanju") {
+ console.log (`gd evg ${name}`);
+}
+ a(); // gd evg sanju
+
+</script>
+
+
+
+6. Spread and Rest Operators (...)
+
+   
+a. Spread Operator
+------------------
+-it is represented with (...)
+- Expands an array or object into individual elements.
+-You can create a  copy of an object using the spread operator.
+-You can combine properties from multiple objects into one
+Example:
+let arr = [1, 2, 3];
+let newArr = [...arr, 4, 5]; // [1, 2, 3, 4, 5]
+
+example p114.html
+----------------
+
+<script>
+let arr1 =[1,2,3];
+let arr2= [...arr1 , 4, 5]; 
+let arr3 =[...arr1];
+
+console.log(arr3);
+console.log(arr2);
+
+
+let ob1 ={uni:"klu",rank:10};
+let ob2 ={class:2};
+let ob3={...ob1,...ob2};
+console.log(ob3);
+</script>
+  
+
+b.Rest Operator
+----------------
+-it is also represented with(...)
+-The rest operator is used to collect multiple elements into a single variable or argument
+- Function parameters: It allows you to capture any number of function arguments into a single array. And also collect remaining elements to single array
+-Array destructuring: It collects the rest of the items after the first few variables in an array.
+
+
+ex:p114.html
+------------
+<script>
+function sum (...numbers) {
+ return numbers. reduce ((a, b) => a + b);
+}
+console.log (sum (1, 2, 3)); //here a=1,b=2,3 and here the values of sum are assigned to numbers parameters
+
+
+const [first, second, ...others] = [1, 2, 3, 4, 5];
+console.log(first); // Output: 1
+console.log(second); // Output: 2
+console.log(others);// output:3,4,5
+
+</script>
+
+
+7. Enhanced Object Literals
+-------------------------------
+
+- Shorthand for defining object properties and methods.
+
+Ex p112.html
+--------------
+<script>
+let name = "Alice";
+let user = {name, greet () {console.log("Hi!");} };
+consule.log(user);
+</script>
+ 
+8. Classes
+- Introduces a cleaner way to create objects using class.
+
+
+ex:p114.html
+-----------
+class people
+{
+let name="sanju"
+get()
+{
+console.log(`my name is ${name} `);
+
+}
+}
+let p = new Person ;
+p. get (); 
+
+
+
+
+
+
+
+
+Bootstrap:
+----------
+-bootstrap is a popular open source frontend frame work that helps developers to create rensponsive web apllications
+-it provides a collection of predesigned  html, css,javascript components
+-bootstrap was introduced by Mark otto & Jocob Thornton at twitter in the year 2011.
+- features of bootstrap:
+           a.open source
+           b.light weight and fast
+           c.easy integration
+           d.browser compatability
+           e.pre styled components
+           f.javaScript plug-ins
+           g.Responsive grid systems,etc..
+ 
+
+How to use bootstrap
+---------------------
+-in 3 ways
+1.using CDN(Easy) (by copy the links they  provide in head section to acess the bootstarp website)
+2.Download & Install files
+3.install via package manger(npm)
+
+
+
+-------------------------------------------MODULE1 END------------------------------------------------------------------------------------------------------
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

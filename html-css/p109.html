@@ -1,0 +1,20 @@
+<head>
+    <script>
+    function validation()
+    {
+    let res= document.myname.nm.value;
+    if(res==""){
+    window.alert("name should not empty");
+    }
+    else{
+    window.alert(res);
+    }
+    }
+    </script>
+    </head>
+    <body>
+    <form name="myname" onsubmit="validation()">
+      Name: <input type = "text" name ="nm"><br>
+     <input type ="submit" value=" clik">
+    </form>
+    </body>

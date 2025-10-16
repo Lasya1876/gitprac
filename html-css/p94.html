@@ -1,0 +1,23 @@
+<script>
+    let branch = new Map();
+     branch.set(1,"cse");
+     branch.set(2,"ece");
+     branch.set(3,"ai");
+     branch.set(4,"mc");
+ 
+   let clg = "";
+    for( let x of branch)
+   {
+   clg= clg+x ;
+  }
+     document.write(branch.get(2)+" ");    
+
+     document.write(branch.size+" ");    
+   
+     document.write(branch.has(1));
+     branch.delete(4);              
+     document.write(clg);
+     branch.clear();               
+     document.write(branch.size);
+  </script>
+

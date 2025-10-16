@@ -1,0 +1,30 @@
+<html>
+<head>
+<script>
+function validation() {
+    
+    let res = document.myname.em.value;
+    let gmail =  /^[a-zA-Z0-9._-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,6}$/;
+
+    if (res == "") {
+        window.alert("mail cannot be empty");
+        
+    } 
+    else if (gmail.test(res)) {
+        window.alert("email validation successfull");
+       
+    } 
+    else {
+        window.alert("not correct data");
+        
+    }
+}
+</script>
+</head>
+<body>
+<form name="myname" onsubmit=" validation();">
+    Email: <input type="text" name="em">
+    <input type="submit" value="Click Here">
+</form>
+</body>
+</html>

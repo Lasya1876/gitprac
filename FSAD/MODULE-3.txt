@@ -1,0 +1,820 @@
+                                                                MODULE-3
+                                                               ----------
+
+                                                               SPRING BOOT
+                                                            -----------------
+
+
+1.INTRODUCTION
+2.WHY SPRING BOOT
+3.FEATURES OF SPRING BOOT
+4.ADVANTAGES OF SPRING BOOT
+5.SPRING BOOT ARCHITECTURE
+6.WORKING WITH SPRING BOOT
+7.SPRING BOOT EXAMPLES
+8.TIME LEAF AND VIEWS RENDERRING
+9.SPRING BOOT STARTERS
+10.Spring boot web MVC
+11.Spring boot security
+
+
+
+
+
+Introduction to Spring Boot
+---------------------------
+ - Spring Boot is an open source java framework used to build web applications ( FE + BE )
+
+      FE -> HTML, CSS, JS, BootStrap, REACT
+      BE -> MongoDB, Oracle, MySQL, sqlite3
+
+ - It provides easier and faster way to set up configurations(minimal - db) and run applications
+
+ - It helps for RAPID Development (Web App)
+
+ - Spring based applications with minimal configurations(only DB properties)
+
+ - Spring Boot is a combination of spring with http services (GET, POST, PUT, DELETE)
+
+ - Latest version 5.x (5.3.35)
+
+ - Introduced by Dave Sayer
+
+ Why Spring boot
+------------------
+ - It provides powerful database transactions management
+ - It simplifies the integration of spring framework with other framework(Hibernet,spring,flters,studs,etc)
+ - It reduces the time and cost 
+
+Features of spring Boot
+-----------------------
+ - Auto configuration
+ - Easy data access
+ - Embedded server
+ - Default Security
+ - Automatic Testing
+ - Spring Boot Starter
+ - Spring Intializr
+
+ Advantages 
+------------
+ - Rapid Development(Faster)
+ - CLI(command line interface)
+ - Tt provides many plugins
+
+Spring Boot Architecture
+-------------------------
+ - Spring Boot is one module of Spring Framework
+ - SBA consists of four important layers. they are
+    1. Presentation Layer
+    2. Bussiness Layer
+    3. Persistent Layer
+    4. Database Layer
+
+1.Presentation Layer
+   -It represents FE of an application (view)
+   - It deals with
+          a. Authetication
+          b. JSON object  translation
+
+2.Business Layer
+   - It represents business logic(model) of an application
+   -It deals with
+        a.Authorization
+        b.Validations
+
+3.Persistent Layer
+  -It represents the storage logic of an application
+  -It deals with
+       a.storage
+4.Database layer
+   -It represents the actual database which is using in our application
+    -It deals with
+        a.Database
+
+(Refer to the diagram in internet)
+
+
+Note: 
+     -To design web Applications,most of the developers follows a very  standard architecture named as "MVC" (Model ,View & Controller)
+
+           Model -> Business Logic(BE-DB)
+           View ->Presentation Logic(FE)
+           Controller ->(FE+BE)
+
+Note: PFSD -> MVT Architecture(Model,View,template)
+
+
+
+Working with Spring Boot
+-----------------------
+
+-To start working with Spring Boot it provides three different ways
+ 
+ a.Spring Intializar(Strongly recommended use this in eclipse)
+ b.Spring Tool Suite(IDE29)
+ c.Spring Boot CLI(using commands - not recommand)
+
+
+ 
+ a. Spring Initializr:
+ -----------------------------------------------------
+The Steps to be followed to use Spring Initialzr to build spring 
+Applications are:
+
+
+Steps:
+ 1. Project – Maven
+ 2. Language – Java
+ 3. Spring Boot – 3.4.4
+ 4. Project Meta Data -
+ a. Group – com.KLU
+ b. ArtiFact – FSDS29P1
+ 5. Packaging – Jar
+ 6. Java – 17 or above
+ 7. Dependencies – Web, DevTools
+ 8. Generate 
+
+
+Note: Spring Boot Application Flow
+ FSDS29P1
+ - src/main/java
+ - com.klu.FSD29P1
+ - FSDS29P1Application . java (main method)
+ 
+ - src/main/resources
+- Static
+ - Images
+- Templates
+ -html
+- application.properties
+ 
+ - src/main/test
+- com.klu.FSD29P1
+- FSDS29P1ApplicationTest . java
+ 
+ - pom.xml
+
+
+
+ 7. Spring Boot Examples
+ 
+
+Example – 1: To display message on console
+ 
+   Step 1: click on src/main/java directory ,com.klu.FSD29P1 folder 
+and FSDS29P1Application . java file
+
+   Step 2: Add a line of code “ System.out.print(“Welcome to Spring 
+Boot”); “ to existing code:
+
+
+ 
+ public class FSDS29P1Application
+ {
+ public static void main(String [] args)
+ {
+ SpringApplication.run.(.class,args);
+ System.out.print(“Welcome to Spring Boot”);
+ }
+ }
+
+
+
+ 
+==> RestController - only used at  return the strings,and https servers(get,put,post,delete)
+==> Controller -used to render
+ HTML files 
+
+
+
+
+Example 2: To Display Message on FE (Views) 
+--------
+   Step 1: create a java file with name “Controller1” in directory 
+     “src/main/jav “ in a folder “com.klu.FSD29P1”
+   Step 2: Add “@RestController” annotation to the Controller1 class 
+   Step 3: Create a Method with name “ method1”
+   Step 4: Add Annotation “ @GetMapping” to method1
+
+
+  -to run this code {localhost:3567/Welcome} we need to enter on browser
+
+Code:
+
+ @RestController
+ public class Controller1
+ {
+ @GetMapping(“/Welcome”)   - GetMapping is used to return this method  as (route) to url search when we call /window this method will execute 
+ Public String method1()
+ { 
+ return “Welcome to Spring Boot”;
+ }
+ }
+
+
+Example 3 : To Render HTML File.
+
+Step 1: Create a HTML file with name Index.html html in 
+src/main/resources directory in static folder
+Step 2: HTML Code:
+ 
+ <body>
+ <h1> Example of HTML file Rendering </h1>
+ </body>
+Step 3: change the “@RestContoller “ annotation to “Controller” 
+annotation for Controller1 class
+Step 4: Create a Method with name “ method2”
+Step 5: : Add Annotation “ @GetMapping” to method2
+
+
+Code:
+------ 
+@Controller
+ public class Controller1
+ { 
+  
+  @GetMapping(“/index”)
+  Public String method3()
+ { 
+  return “index.html”;
+ }
+}
+
+index.html
+------------
+
+<h1>example of html in static</h1>
+
+
+Thymeleaf -> thymleaf is a spring boot dependency which helps to render html files
+
+Example4: Render HTML file using Thymeleaf
+
+code:
+-------
+
+
+  Controller1.java
+------------------
+
+ @Controller
+ public class Controller1{
+  @GetMapping("\index1")
+public String method3(){
+     return "index";
+  }
+}
+
+index.html(template)
+------------
+
+<h1>example of thymeleaf</h1>
+
+
+
+
+  Example 5: Render a form with one text field and one button
+
+        Controller1.java
+       ------------------
+        @Controller
+        public class Controller1{
+          @GetMapping("/form1")
+          public String method4(){
+            return "form1";
+          }
+        }
+
+        form1.html
+        -----------
+         <form>
+           Name: <input type="text" name="fn" /><br>
+           <input type="submit" value="Click Here">
+         </form>
+
+
+
+
+Example 6: for ex5, when you click on button display message on browser stating "details submitted successfully"
+
+         Controller1.java
+       ------------------
+        @Controller
+        public class Controller1{
+          @GetMapping("/form2")
+          public String method5(){
+            return "form2";
+          }
+        
+          @GetMapping("/ds")
+          public String method6(){
+             return "index2";
+          }
+        }
+
+         form2.html
+        ------------
+         <form action="ds">
+           Name: <input type="text" name="fn" /><br>
+           <input type="submit" value="Click Here">
+         </form>
+
+         index2.html
+        -------------
+          <h1> Details submitted successfully </h1>
+
+
+
+
+for  ex -6  when you click  on button ,display the text entered in the field
+
+Example-7: 
+
+
+- To read text from input field (text field) and display as view (FE)
+
+@Controller
+public class Controller1 {
+ 
+@GetMapping("/form")
+ 
+public String method7() {
+ return "form";    // Renders form.html
+ }
+
+ @GetMapping("/displayText")
+
+ public String method8(@RequestParam("fn") String fn, Model model) {
+ model.addAttribute("name", fn);
+ return "index";   // Renders index.html
+ }
+ }
+
+
+form.html
+----------------
+ <form action="/displayText">
+ Name: <input type="text" name="fn" /> <br>
+ <input type="submit" value="Click Here" />
+ </form>
+
+ index.html
+ --------------
+ <h2 th:text="${name}"></h2> <!-- Using Thymeleaf attribute --
+
+
+
+
+example-8: TO DISPLAY text entered in URL/PATH
+
+controller1.java
+----------------
+
+
+@Controller
+
+public class Controller{
+
+@GetMapping("/index4/{name}")
+public String method(@PathVariae("name")String name, Model m){
+
+m.addAttribute("result",name);
+return "index4";
+
+}
+}
+
+
+index4.html
+------------
+<h1 th:text="${result}"></h1>  // thymleaf attribute        
+
+
+
+Example 9: provide url with 2  values and display  their sum on browser
+
+
+
+Controller1.java
+------------
+
+@Controller
+
+public class Controller1{
+
+@GetMapping("/index5/{a}/{b}")
+public String method10 (@PathVariable("a")String a,@PathVariable("b")String b Model m){
+
+int sum=Integer.ParseInt(a)+Integer.ParseInt(b);
+
+m.addAttribute("result",sum);
+return "index5";
+
+}
+}
+
+
+index5.html
+----------
+<h1 th:text="${result}"></h1>
+
+
+11.Spring Boot Security
+
+      - Spring Boot security is a Spring starter (dependencies) which helps developer to provide default security to SB application.
+      Default security -> Authentication and Authorization
+ 
+   - Implementation of security
+      - Add spring boot dependency
+      - Define username and password for security purpose in application.properties
+
+   Ex:
+       application.properties
+      -------------------------
+        spring.security.user.name=admin
+        spring.security.user.password=admin
+
+
+
+Note: Spring Boot Project Components
+
+FSDS3P2
+  -src/main/java
+    -com.klu.FSDS3P2
+        -FSDS3P2Application.java(main method & execution beginsnfrom here)
+
+           -com.klu.controllers
+               -Controller.java
+            
+             -com.klu.models
+
+             -com.klu.services
+
+
+  -src/main/resources
+    -static
+         -images/audio/vedio/etc
+
+    -templates
+         -html files
+
+   -application.properties
+        -ALL properties of the app MUST be defined here
+
+-src/test/java
+  -com.klu.FSDS3P2
+    -FSDS3P2ApplicationTest.java(Testing)
+
+-JRE System Library
+  -ALL java supporting libraries for SB Application will be availabl here
+
+-Maven Dependencies
+  -ALL Maven Dependencies for  spring boot applications are available here
+
+-Target
+  -pom.xml file
+    - ALL  Dependencies for  spring boot applications are available here 
+
+
+
+9.spring boot starters
+
+----------------------
+
+
+ -SB Starters are the set of dependencies which helps in setting up& configuring Spring Boot Applications
+
+-Some of the popular SB starters are
+  1.Spring web
+  2.SB Parent
+  3.SB Actuator
+  4.SB Devtools
+  5.SB Test
+  6.SB Thymleaf
+  7.SB Security
+  8.Spring Boot JPA(database)
+
+
+
+
+
+1.Spring Web:
+  
+    -it is a starter which makes a java application to act as a web application
+        ex: all examples from 1 to 9
+
+
+4. Spring Devtools
+      - it is a starter which helps for the development of project which provide features like LiveReload, Automatic Restart,Default Configuration etc
+         
+      ex: all  examples from 1 to 9
+
+5.spring test
+     - it is a dependency which helps for automatic testing of SB application
+     - by default dependency
+
+ex: all examples from 1 to 9
+   
+6.SB Thymleaf
+
+- it is a starter, it helps to render html files in spring boot application
+
+ ex: refer example 4
+
+7.SB security
+
+ - it is a starter  it helps to provide  default security to sb application
+
+       2 and 3 are not used or not imp
+
+2.SB Parent
+
+-it is a a starter that provides default  configuration 
+ 
+3.SB Actuator
+  - it is a starter which provides production ready features to the spring boot application
+
+
+
+8.Spring Boot JPA
+ - JPA stands for Java Persistence API
+        - It is a spring starter which helps the developer to interact with database
+           EX: JPA- Database Connectivity (Database Interaction) - MySQL
+
+        Add dependencies -> Web, DevTools, JPA, MySQL,thymleaf
+
+        application.properties -> Define properties of database 
+           spring.application.name = FSDS3P3
+           spring.datasource.driver-class-name=com.mysql.cj.jdbc.Driver
+           spring.datasource.url=jdbc:mysql://localhost:3306/klu
+           spring.datasource.username=root
+           spring.datasource.password=admin
+
+           spring.jpa.hibernate.ddl-auto=update
+
+
+
+step1: create a model (Entity class)
+
+  Employe.java
+---------------
+
+ @Entity
+ public Employee{
+
+   @Id
+ 
+  private int eid;
+  private String ename;
+  
+  ->Generate getters and setters methods
+  ->Generates parametarized constructor
+  ->Generates Default constructor
+  ->Generates toString()method
+
+}
+
+
+step 2: Create a Repository (create an Interface) 
+
+ EmpRep.java
+-------------
+
+@Repository
+public interface EmpRep extends JpaRepository<Employee,Integer>
+{
+
+}
+
+
+
+
+
+step 3: create a service (class)
+==========================
+
+          @Service
+                public class EmpmService{
+                 @Autowired
+                 EmpRep er;
+
+                 public String insertEmp(Employee emp){
+                   er.save(emp);
+                   return "Inserted successfully";
+                 }
+
+                 public List<Employee> getAll(){
+                   List<Employee> l = er.findAll();
+                   return l;
+                 }
+
+                 public Optional<Employee> getSingle(int eid){                     (.REMOVE) FOR DLT
+                   return er.findById(eid);
+                 }
+
+                 // Update employee
+                  public String updateEmp(Employee emp) {
+                    if (er.existsById(emp.getEid())) {
+                          er.save(emp);
+                        return "Updated successfully";
+                     } 
+                    else {
+                         return "Employee not found";
+                          }
+                         }
+
+              // Delete employee
+                         public String deleteEmp(int eid) {
+                              er.deleteById(eid);
+         
+                             }
+                           }
+
+
+
+
+
+
+
+step4: create a controller
+
+===========================
+  
+
+ @RestController
+   @RequestMapping("/emp")
+y
+   public class EmpController{
+    @Autowired
+    EmpService es; 
+
+    @PostMapping("/insert")
+  public String insert(@RequestBody Employee e){
+
+        return es.insertEmp(e);
+     }
+
+   @GetMapping("/getall")
+  public List<Employee> retrieve(){
+       return es.getAll();
+
+       }   
+
+ public Optional<Employee> reSingle(@PathVariable("id")int id){
+       return es.getSingle(id);
+    }
+
+      // Update endpoint
+    @PutMapping("/update")
+    public String update(@RequestBody Employee e) {
+        return es.updateEmp(e);
+    }
+
+    // Delete endpoint
+    @DeleteMapping("/delete/{id}")
+    public String delete(@PathVariable("id") int id) {
+        return es.deleteEmp(id);
+    }
+}
+
+
+Note: DELETE AND UPDATE HW
+
+10.Spring WEB-MVC
+
+WEB-MVC is a standard design pattern commonly used for web applications
+-MVC stands for model view controller
+-this pattern helps in separating the application into three interconnected components(model ,view, controller) for organising the code and making 
+    it more maintable ,scalable,testable.
+
+1.Model
+    -purpose: Manages the data,Business Logic
+     Example: Employee
+     Responsibility: Internet with DB
+                    perform different DB operations
+
+
+2.Views:
+
+    purpose: to represent views or ui (FE)
+    Example: HTML files
+    Pesponsibility: Display data on a browser 
+                     receive data from user (forms)
+
+3.Controller
+   
+     purpose:Acts as bridge btw  model & views
+     example : Spring MVC
+     Responsibility: 
+          handle user controller
+          call the model based on request
+          choose the right view to be display
+  
+
+
+
+
+
+
+Step-1: Spring Intializr
+ Create Project: FSDS3P4
+ Add Dependencies: Spring Web, Spring DevTools, Spring JPA, MySQL, 
+ Thymeleaf
+ Import: Eclipse IDE
+Step-2: Define database properties
+src/main/resources
+- application.properties
+application.properties
+spring.application.name=FSDS3P4
+spring.datasource.driver-class-name=com.mysql.cj.jdbc.Driver 
+spring.datasource.url=jdbc:mysql://localhost:3306/klu 
+spring.datasource.username=root 
+spring.datasource.password=admin
+spring.jpa.hibernate.ddl-auto=update
+
+
+Step-3: Create Model (Entity Class)
+Student.java
+@Entity
+public class Student { 
+@Id
+private int sid; 
+private String sname;
+ Generate Setters & Getters methods
+ Generate Parameterized Constructor
+ Generate Default Constructor
+ Generate toString() method
+}
+
+
+Step-4: Create Repository (Extends JpaRepository) (Interface)
+StudRep.java
+@Repository
+public interface StudRep extends JpaRepository<Student, Integer> {
+}
+
+
+Step-5: Create Service
+StudService.Java
+@Service
+public class StudService { 
+@Autowired
+StudRep sr;
+public String insertStud(Student s) { 
+sr.save(emp);
+return "insert"; // html file rendering (insert.html)
+ }
+ }
+
+
+ Step-6: Create Controller
+StudController.java 
+@Controller 
+public class StudController {
+@Autowired 
+StudService ss;
+ @GetMapping("/form")
+ public String form() {
+ return "form"; // render form.html
+ }
+ @GetMapping("/register")
+ public String register(@RequestParam("stdid") int stdid, 
+ @RequestParam("stdname") String stdname) {
+ Student s = new Student(stdid, stdname);
+ return ss.insertStud(s);
+ }
+ }
+Step-7: Create form.html & insert.html in templates folder
+ 
+ src/main/resources
+- templates
+ form.html
+ <form action="/register">
+ Student ID: <input type="text" name="stdid" /><br>
+ Student Name: <input type="text" name="stdname" /><br>
+ <input type="submit" value="Register">
+ </form>
+ insert.html
+ <h2> Inserted Successfully </h2>
+Step-8: Run Application
+FSDS3P4Application.java - > Run as Java Applicatio
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+       
+
+
+

@@ -1,0 +1,1146 @@
+                                                    MODULE 2
+                                                    --------------
+                                                        REACT
+                                                -----------------------
+1. Introduction
+2. JSX
+3. Working with REACT / REACT environment setup
+4. React workflow
+    - public 
+       - index.html
+    - src 
+       - css
+       - index.js (Entry point)
+    - fragment
+5. Components
+    - class component
+    - functional component
+    - component life cycle
+    - props(passing data from parent to child)
+    - state management
+    - promises
+    - useContext
+    - hooks
+    - styling components
+6. React Router
+7. Handling forms & user input
+    - Event Handling Functions
+8. Storage services
+    - local storage
+    - cookies
+9. Redux
+
+Introduction
+------------
+ - React is a javascript library for building user interfaces(UI), primarily for single page application(SPA)[everything will be in single page]
+   Ex: SPA -> gmail, facebook, instagram, whatsapp, ERP, etc..
+
+ - It is an open source, component based front end library responsible only for front end(UI) of the application
+
+ - It was developed by a person named Jordam Walke, who was a software engineer at Facebook
+
+ - Why react
+   - fast & efficient
+   - reusable components
+   - server side rendering (ssr)
+
+ - Features of react
+   - component based architecture
+   - Virtual DOM ( Purpose: Fast Rendering)
+   - Declarative UI
+   - Fast & efficient
+   - Unidirectional data flow
+   - reusable component
+   - server side rendering
+     etc..
+ 
+ - How does REACT works
+   - React creates a virtual DOM memory
+   - Instead of manipulating browser DOM directly, REACT creates a virtual DOM in memory where it does all manipulations before making the changes in browser DOM
+   
+- Versions of REACT
+   - Initial version of REACT is V(0.3.0) released in the year 2013 (july)
+   - Current version of REACT is V(18.0.0) released in the year 2022 (April)
+   
+Working with REACT / REACT Environment Setup
+--------------------------------------------
+ - To start working with react, you need npm (node package manager)
+ - npm is include in Node.js
+    (So download & install Node.js)
+
+   NOTE: REACT directly in HTML document
+           (include 3 CDN's in HTML code) //similar to bootstrap
+ - You can create a REACT application using the following command 
+    - npx create-react-app [appname]
+      Ex: npx create-react-app myapp
+     (It will setup everything to start working with REACT)
+ 
+ - Run the application 
+     cd [appname]
+     npm install
+     npm start 
+  
+  Ex: Create a react application and display hello world 
+       
+REACT Work Flow
+----------------
+ - In order to understand REACT Work Flow, first you need to understand what REACT FOLDER consists.
+ 
+ MYAPP 
+  | 
+  |- node_modules (Packages Installed)
+  |- public (static files)
+  |    - index.html (Render on Web Page)
+  |
+  |- src   (source code)
+  |    - index.js (Starting Point)
+  |    - App.js (Main Component)
+  | 
+  |- package.json (Dependencies & Scripts)
+
+REACT Components
+
+-----------------
+ - Component is a part of user interface (REACT FE)
+ - In REACT the major components are
+    1. Header
+    2. Footer
+    3. Side navbar
+    4. Main Content Page
+    5. Main components contains all of the above
+
+ - Types of Components
+    - In REACT there are two types of components
+       1. Functional components
+       2. Class components
+
+    NOTE: Developers can use any of the type based on their choice to build a component (Recommended - FC)
+     1. Functional Component
+
+          
+     2. Class Component
+
+ 
+
+1. Functional Component:
+--------------------------
+
+- Functional Components are JS Functions which receives properties as optional and it generates HTML
+          - Properties component may contain a JS Function or Arrow Function
+              properties ---- JavaScript function ---- HTML
+                               (OR) Arrow Function
+         EX: src
+              - components (folder)
+                 - Welcome.js ( component - file)
+            
+             Welcome.js 
+             ----------
+              import React from 'react'
+              function Welcome(){
+                 return <h1> Example of FC </h1>
+              }
+              export default Welcome
+
+             App.js
+            --------
+             import Welcome from './components/Welcome'
+             function App(){
+               <div>
+                 <Welcome />
+               </div>
+             }
+
+
+
+
+note:-javascript function can be replaced with arrow Functions
+
+
+
+2. Class Component:
+-------------------
+ 
+  - class Component is similar to functional Component it receives properties as optional and generates HTML
+  - Class Component will maintain a state i.e information which helps to generate HTML
+
+NOTE:
+   -Functional Components are also called as Stateless FC
+   -Class Components are also called as Stateful Class Components
+
+Example :
+
+  Display.js
+-------------
+import React,{Class} from 'react'
+
+class Display extends components{
+render(){
+return<h1>example of display</h1>
+}
+}
+ 
+export default Display
+
+App.js
+------
+
+import Display from './components/Display'
+
+function App (){
+<div>
+ <Display/>  - skeleton not complete code
+</div>
+
+
+
+
+REACT FRAGMNET
+--------------
+-It defines peice of code that must be return from REACT through functional component or class component
+-It always return only ONE html element
+
+Functional Component
+----------------------
+
+function welcome()
+{
+ return(
+  <div>
+   <h1>hello</h1>
+   <p>i am sanjana</p>    - here div is the only one html element wich executes due to it only runs one html soo all html are return under div tag 
+  </div>
+      )
+}
+
+
+//Arrow function
+----------------
+
+const Welcome = () =>{
+     console.log("hello") -this is an statement
+      return(
+          <div>
+            <h1>hii</h1>      -these are html elememts so return under 
+            <p>byee</p1>
+             </div>
+             )
+             }
+
+
+  Class Component
+      -----------------
+         class Display extends Component{
+           render(){
+              return (
+                  <div>
+                  <h1>Example of CC</hl>
+                  <h2>CC</h2>
+                  </div>
+              )
+            }
+         }
+
+PROPS(Properties)
+-----------------
+ - props is an object which contains attribute name and value that have been passed to component.
+ 
+   Example: WRT FC
+    
+          Hello.js
+         ----------
+            import React from 'react'
+        
+            function Hello(props){
+             return(
+               <div>
+                <h1>Hello {props.name} belongs to {props.department}</h1>
+                {props.children}
+               </div>
+             )
+            }
+        
+            export default Hello
+
+          App.js
+         --------
+            import Hello from './components/Hello'
+        
+            function App(){
+             return(
+               <div>
+                 <Hello name="ABC" department="CSE"> This is 1st props</Hello>
+                 <Hello name="DEF" department="ECE"> This is 2nd props</Hello>
+                 <Hello name="GHI" department="EEE"> This is 3rd props</Hello>
+               </div>
+             )
+            }
+
+            export default App
+
+     Example: WRT Class components
+  
+          Greeting.js
+         -------------
+           import React,{Class} from 'react'
+ 
+           class Greeting extends Component{
+            render(){
+             return(
+               <div>
+                 <h1>Hello {this.props.name} belongs to {this.props.department}</h1>
+                 {this.props.children}
+               </div>
+             )
+            }
+           }
+    
+           export default Greeting
+
+          App.js
+         --------
+            import Greeting from './components/Greeting'
+        
+            function App(){
+             return(
+               <div>
+                 <Greeting name="JKL" department="BT"> This is 1st props using CC</Greeting>
+                 <Greeting name="MNO" department="CE"> This is 2nd props using CC</Greeting>
+                 <Greeting name="PQR" department="ME"> This is 3rd props using CC</Greeting>
+               </div>
+             )
+            }
+
+            export default App
+
+   	NOTE: 
+         - Replace JS Code in FC with Arrow Function 
+           
+             const Hello = () => {
+               console.log(props)
+               return(
+                 <div>
+                   <h1> Hello {props.name} belongs to {props.department} </h1>
+                   {props.children}
+                 </div>
+               )    
+             }
+         
+         - props are immutable (can't change it's value)
+ 
+State Management (State & setState)
+-----------------------------------
+class component(State & setState)
+ State - It is an object which contains attribute name and attribute value that can be changed 
+      
+       this.state{
+          message: " "
+       }
+
+ setState - It is an object which helps in changing the state
+       
+       this.setState({
+           ----
+        })
+
+ Example:
+
+      Message.js
+    --------------
+      import React,{Class} from 'react'
+
+      class Message extends Component{
+      
+         constructor(){
+            super()
+            this.state{
+             message: "Welcome Welcome"
+            }
+         }
+ 
+         changeMessage(){ 
+            this.setState({
+              message: "Good Morning"
+            )}
+         }
+
+         render(){
+           return(
+             <h1>{this.state.message}</h1>
+             <input type="button" value="Click Here" onClick={() => this.changeMessage()}>
+           )
+         }
+       }
+
+       export default Message
+
+       App.js
+      --------
+        import Message from './components/Message'
+   
+        function App(){
+           <div>
+             return(
+              <Message />
+             )
+           </div>
+        }
+   
+        export default App
+
+  ASSIGNTMENT 4:
+ ================
+      counter - 0 (Display on UI)
+      Button - Increment (Display on UI)
+      
+      Onclick of button, counter is to be incremented
+
+ 
+  code for it
+---------------
+
+
+import React,{Class,Component} from 'react';
+class Counter extends Component{
+    constructor(){
+        super();
+        this.state = {
+            Counter:0
+        };
+    }
+    incrementCounter = () =>{
+        this.setState((prevState) => ({
+            Counter : prevState.Counter+1
+        }));
+    };
+
+    render(){
+        return (
+            <div>
+                <h1>{this.state.Counter}</h1>
+                <input type="button" value="Click Here" onClick={()=> this.incrementCounter()}></input>
+            </div>
+        );
+    }
+}
+
+export default Counter;
+
+state Management(useState)
+--------------------------
+example:state using functional component (useState)
+---------------------------------------------
+
+
+Message1.js
+-----------
+
+import React,{useState} from 'react'
+
+const Message1 = () => {
+
+const [message , setMessage]= useState("Hello hello")
+
+const changeMessage =() => {
+     setMessage("Good Morning")
+}
+
+return(
+   <div>
+    <h1>{message}</h1>
+    <input type ="button" value="click" onClick={changeMessage}/>
+    </div>
+)
+}
+export default Message1
+
+
+APP.js
+-------
+<Message/>
+
+
+
+
+Note:Difference btw props &state
+
+
+                props                                state
+
+1.it passes data to component                     1.it is management within the component
+
+2.Functional Parameters                           2.variables
+
+3.Props - can't be change(immutable)              3.state - can be change
+
+4.implementation                                  4.implementation
+
+  Functional component-props  
+                                                     Functional component-useState
+  Class component -this.props    
+                                                     Class component -this.props                      
+
+                                      
+
+
+
+
+
+
+Note:Destructuring props and state
+
+ Ex: Destructuring props with function
+
+    Destructure.js
+------------------------
+
+  import React from 'react'
+
+ const Destructure = (props) =>{
+  
+ const{name,department} = props
+ return(
+     <div>
+         <h1> Hello{name}belongs to {department}</h1>
+     </div>
+)
+}
+
+export default Destructure
+
+
+
+Note: wrt class comp
+-------------------
+
+   class Destructure extends Component{
+
+     const {name,department}= this.props
+     render(){
+         return(
+        <div>
+         <h1> Hello{name}belongs to {department}</h1>
+
+        </div>
+        )
+    }
+}
+
+export default Destructure
+
+
+
+Note:Destructuring state
+
+   FC
+---------
+  const {state1,state2} =state
+
+
+  CC
+---------
+  const {state1,state2} = this.state
+
+
+
+REACT JSX
+----------
+-JSX stands for JavaScript XML
+
+-JSX is a syntax extention of JS which is used in REACT
+
+-JSX allows you to write HTML/XML code for elements and components in REACT
+
+-JSX is not mandatory to use in REACT, but it is commonly used nowadays because it simples the process of building UI
+
+EX: const element = <h1>hello</h1>
+
+-Why to use JSX
+ a.Simplicity
+ b.Integration with JS
+ c.Declative UI
+
+-How does JS work
+
+ -js is not understood by Browser directly. Before the code is executed, it must be transferred to regural JS code
+ 
+ -This tranfermation can be happend by a tool name "Babel"
+ 
+ -Babel converts the JSX code to Regular JS code using a function createElement()
+
+Ex: 
+    const element = <h1> hello World</h1>
+                               (JSX code)
+   
+    const element = React.createElement('h1', null ,'Hello wrorld'); - JS code
+                                        ('Tag' ,parameter,'message')
+
+- Embedding expressions in JSX
+   - You can embed JS expressions in JSX using curly braces {}
+
+   - Ex: const name = "ABC"
+         const element = <h1> Hello {name} </h1>
+ 
+
+
+-Inserting large block of HTML
+ 
+ -To insert large block of HTML it MUST be Placed in paranthasis
+x
+    EX: const element= (
+            <h1>Hello</h1>
+            <p>Good Morning</p>
+             )
+
+-One Top Level Element /React Fragment
+ -wrapped into ONE HTML element
+ -so,if you have multiple lines of HTML code that MUST be wrapped into single element using <div> tag
+
+
+    EX: const element= (
+           <div>
+            <h1>Hello</h1>
+            <p>Good Morning</p>
+           </div>
+             )
+
+
+Note:div tag can be also replaced with <> </>
+
+    EX: const element= (
+             <>
+            <h1>Hello</h1>
+            <p>Good Morning</p>
+             </>
+             )
+
+
+
+-Elements MUST be closed in JSX 
+ Ex: const element = <h1> Welcome</h1>
+     const element = <input type="text" name="nm"/>
+
+
+-Attribute: class in HTML is used as className in JSX
+
+EX: const element = <h1 className="myclass">Hello</h1>
+
+
+
+REACT Component Lifecycle
+--------------------------
+- In REACT, a component lifecycle refers to a series of methods that are invoked in different stages of of component existence from creation to removal.
+- REACT Components, particularly class components will go through the series of phases
+- The different stages of component lifecycle are
+    1. Mounting
+    2. Updating
+    3. Unmounting
+    4. Error Handling
+
+ 1. Mounting
+     - This is a phase where component is created and inserted into DOM
+     - The different methods of this phase are 
+        a. constructor()
+        b. getDerivedStateFromProps()
+        c. render()
+        d. componentDidMount()
+
+ 2. Updating
+    - This is the phase where components prop or state changes(updated)
+    - The different methods of this phase are
+        a. getDerivedStateFromProps()
+        b. shouldComponentUpdate()
+        c. render()
+        d. getSnapshotBeforeUpdate()
+        e. componentDidUpdate()
+
+ 3. Unmounting
+    - This is a phase where component is removed from the DOM
+    - The different methods of this phase are
+       a. componentWillUnmount()
+
+ 4. Error Handling()
+    - This phase takes care of errors occurred during component rendering
+    - The different methods of this phase are
+       a. getDerivedStateFromError()
+       b. componentDidCatch()
+
+
+
+- Hooks(useEffect, useContext)    
+
+- Styled Components / Material UI
+
+- React Rendering
+
+- Form Handling & User Input
+
+- storage classes
+
+- REDUX
+`
+
+
+
+- useEffect
+    - It is REACT hook which is used for the purpose of side effects/ changes in our application
+
+    Ex: 
+        Counter.js
+       ------------
+        import React from 'react'
+   
+        const Counter = () => {
+          const [ count, setCount ] = useState(0)
+          
+
+          useEffect(()=>{
+              console.log('COUNTER:',count)
+          }
+          ,[count])
+
+          return (
+            <div>
+              <h1>COUNTER: {count}</h1>
+              <button onClick={()=>{setCount(count+1)}}>Increment</button>
+              <button onClick={()=>{setCount(count-1)}}>Decrement</button>
+            </div>
+          )
+         }
+
+         export default Counter
+
+
+        
+- useContext 
+    
+   -context provides the way to pass data type through the component tree without having  to pass props manually at every level
+   - implemets by 3 steps
+        1.Create context
+        2.Provider value from context
+        3.consume value to context
+
+
+
+
+
+App.js
+---------
+
+import React from'react'
+import {userProvider} from......
+import compC
+
+function App(){
+return(
+   <div>
+      <UserProvider value="abc"> <CompC/></userProvider>
+   </div>
+)
+}
+
+
+export default App
+
+
+
+CompC.jS
+---------
+
+import React from'react'
+
+function CompC(){
+return(
+   <div>
+       <CompE/>
+   </div>
+)
+}
+
+
+export default CompC
+
+CompE.jS
+---------
+
+import React from'react'
+
+function CompE(){
+return(
+   <div>
+       <CompF/>
+   </div>
+)
+}
+
+
+export default CompE
+
+
+CompF.jS
+---------
+
+
+import React from'react'
+
+
+<UserConsumer>
+{ un=>{
+return <h1> hello{un}</h1>
+}}
+  </UserConsumer>
+
+
+
+
+export default CompF
+
+
+
+UserContext.js
+---------------
+.
+ import React from 'react'
+
+          const UserContext = React.createContext()
+          const UserProvider = UserContext.Provider
+          const UserConsumer = UserContext.Consumer
+
+          export {UserProvider,UserConsumer}
+
+
+
+- Promises & Axios
+  ----------------
+   Axios:
+     In REACT, axios are js library used to make HTTP requests such as GET, POST, PUT and DELETE from a web application to server
+       
+      1. GET - Retrieve data from the sever
+      2. POST - Sends data to server
+      3. PUT - Updates data on server
+      4. DELETE - Delete data on server
+
+     NOTE: To make axios library available, you need to install axios in your application 
+            - npm install axios
+
+   Promises
+       - Promises are used to handle asynchronous activities ike fetching data, reading content from a file or waiting for user input
+       - Promises are commonly used in your application when you want fetch data from the server
+       - A promise can be any one of these three states
+         1. Pending - initial state where the operation is still in progress
+         2. Fulfilled - Operation completed successfully (then)
+         3. Rejected - operation failed & it has an error (catch)
+
+       NOTE: PROMISES MUST be used along with axios
+
+         To implement PROMISES & AXIOS we MUST use REACT HOOK named as useEffect
+                 https://jsonplaceholder.typicode.com
+                                     
+        Ex:
+           Fetch.js
+          ----------
+            import React,{useState, useEffect} from 'react'
+            import axios from 'axios';
+            const Fetch = () => {
+              const [posts, setPosts] = useState([])
+
+             useEffect(() => {
+               axios
+                .get('https://json.placeholder.typicode/posts)
+                .then(res => {
+                    console.log("RESOLUTION",res)
+                     setPosts(res.data)
+                   }
+                  )
+                .catch(error => {
+                    console.log(error)
+                  }
+                 )
+
+              return( 
+                <div>
+                  <ul>
+                      {posts.map(posts=> <li>{posts.title}</li>)}
+                  </ul>
+                </div
+
+              )
+            }
+
+            export default Fetch
+
+            App.js
+           -------
+            </fetch>
+
+
+
+Note: to retrive one object at a time based on id
+
+
+{incomplet}
+Ex:
+           Fetch.js
+          ----------
+            import React,{useState, useEffect} from 'react'
+            import axios from 'axios';
+            const Fetch = () => {
+              const [post, setPost] = useState({})
+              const[id,setId]=useState(1)
+
+             useEffect(() => {
+               axios
+                .get(`https://json.placeholder.typicode/post${id}`)
+                .then(res => {
+                    console.log("RESOLUTION",res)
+                     setPost(res.data)
+                   }
+                  )
+                .catch(error => {
+                    console.log(error)
+                  }
+                 )
+
+              return( 
+                <div>
+                 <input type ="text" value={id} onC
+                </div
+
+              )
+            }
+
+            export default Fetch
+
+            App.js
+           -------
+            </fetch>
+
+
+
+
+UseRef Hook
+-----------
+        Highlight.js
+        ---------
+
+ex:
+   import React,{useRef,useEffect} from 'react';
+
+   const inputRef = useEffect(null)
+
+    useEffect(()=>{
+        inputRef.current.focus()
+   },[])
+
+  return(
+      <div>
+       <input type="text" ref={inputRef}/>
+      </div>
+ 
+   )
+
+
+app.js
+------
+<Highlight/>
+
+
+
+
+
+
+React Hooks
+-----------
+
+-"Hook into" react state and life cycle from functional components
+
+- Before hooks were introduced,life cycle method of a component is defined for only class component
+
+-some of popular hooks are
+
+  a.useState   -Intial state
+  b.useEffect  -side effect/changes to your application
+  c.useContext -passing data from main comp to any child comp
+  d.useRef     -Focus or Highlight dom element
+
+Note:useCallback() -> practice
+
+
+Styled components
+-----------------
+
+  - styled components is a js library that allows you to write css code into js using Templete Literal
+
+     ex: stycomp.js
+      -------------
+    
+import React from 'react';
+import styled from 'styled-components';
+
+// Define a styled button
+
+const Button = styled.button
+` 
+background-color: blue;
+ color: white;
+ padding: 10px;
+ border-radius: 5px;
+`;
+function Stycomp() {
+ return (
+ <div>
+ <Button>Click Me</Button>
+ </div>
+ );
+} export default Stycomp;
+App.js
+<Stycomp />
+ Mater
+
+
+export default stycomp
+ 
+
+
+Material UI
+-----------
+Material UI is component library that provides pre defined styled components
+
+Ex: 
+Matui.js
+---------
+
+
+import React from 'react';
+import Button from '@mui/material/Button'; 
+// Import a pre-styled button from Material UI
+function Matui() {
+ return (
+ <div>
+ <Button variant="contained" color="primary"> Click Here</Button>
+ </div>
+ );
+}
+export default Matui;
+App.js
+<Matui />
+
+Note: 
+       styled components - you write your own css
+       material UI - provides pre defined styled components
+
+
+
+
+REACT FORMS
+------------
+
+TWO TYPES:
+           1.controlled component
+           2.uncontrolled component
+
+
+
+
+Example-1: Controlled Component:
+
+import React, {useState} from 'react';
+function ControlledForm() {
+ const [value, setValue] = useState("");
+ const handleChange = (event) => {
+ setValue(event.target.value); // Update the state when the input changes
+ };
+ const handleSubmit = (event) => {
+ event.preventDefault();
+ alert("Form submitted: " + value); // Handle form submission
+ };
+ return (
+ <form onSubmit={handleSubmit}>
+ Name: <input type="text" value={value} onChange={handleChange} />
+ <button type="submit">Click Here</button>
+ </form>
+ );
+}
+export default ControlledForm
+
+
+
+
+----incomplete-----
+
+
+
+
+
+
+Storage service
+--------------
+
+
+
+redux
+------
+
+
+
+------------------------the end--------------------------------------------
+
+
+
+
+
+package com.klu.FSDS3E;
+
+import java.util.Optional;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.RestController;
+
+
+@RestController
+public class Controller {
+	*/
+ @Autowired
+ Eservice es;
+ @PostMapping("/insert")
+ public String insertdata(@RequestParam Employee e)
+ {
+	 return es.Insert(e);
+ }
+ 
+ public Optional<Employee> retrive(@PathVariable("id")int id){
+     return es.getSingle(id);
+}
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
